@@ -479,6 +479,24 @@
       "pdfUrl": "uploads/pdf-1796231634736-pd.pdf",
       "date": "",
       "weekly": false
+    },
+    {
+      "id": "articles-1796325475111",
+      "title": "Autismo de grado 2",
+      "name": "Autismo de grado 2",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "uploads/pdf-1796325462124-inograia_atismo_grado__atismo_amiliar-pd.pdf",
+      "date": "",
+      "weekly": false
     }
   ],
   "guides": [
