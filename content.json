@@ -24,7 +24,7 @@
   ],
   "grants": [
     {
-      "id": "grants-1796321352546",
+      "id": "grants-1796321605253",
       "title": "prueba",
       "name": "prueba",
       "place": "Toda España",
@@ -40,7 +40,7 @@
       "videoLink": "",
       "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
       "bodyFormat": "html",
-      "pdfUrl": "uploads/pdf-1796321346095-pd.pdf",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1796321602/autismo-familiar/site-documents/pdf-1796321601050-pd.pdf",
       "date": ""
     }
   ],
