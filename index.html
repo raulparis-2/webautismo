@@ -864,6 +864,15 @@ document.addEventListener('click',e=>{const d=document.getElementById('hubDialog
   const draw=()=>{const q=document.getElementById('afManualSearch').value.trim().toLowerCase();const list=(all[active]||[]).filter(x=>[x.title,x.name,x.place,x.province,x.summary,x.description,x.category,x.date].join(' ').toLowerCase().includes(q));manual.innerHTML=cards(list,active);manual.hidden=!list.length;const empty=document.getElementById('afManualEmpty');empty.hidden=!!list.length;empty.textContent=q?'No hay recursos que coincidan con la búsqueda.':'Todavía no se han añadido recursos. Cuando se recopile información verificada, aparecerá aquí.'};
   document.querySelectorAll('[data-af-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.afTab;document.querySelectorAll('[data-af-tab]').forEach(x=>x.classList.toggle('active',x===b));draw()}));document.getElementById('afManualSearch').addEventListener('input',draw);draw();
  }
+ const grantsHost=document.getElementById('afGrantsItems');
+ if(grantsHost){
+  const grants=(data.grants||[]).filter(x=>!x.isDemo);
+  const grantsSearch=document.getElementById('afGrantsSearch'),province=document.getElementById('afGrantProvince'),empty=document.getElementById('afGrantsEmpty');
+  const scopes=[...new Set(grants.map(x=>String(x.province||x.place||x.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  scopes.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;province.appendChild(o)});
+  const drawGrants=()=>{const q=(grantsSearch.value||'').trim().toLowerCase(),p=province.value;const filtered=grants.filter(x=>(!p||String(x.province||x.place||x.category||'')===p)&&[x.title,x.name,x.place,x.province,x.summary,x.description,x.category,x.date].join(' ').toLowerCase().includes(q));grantsHost.innerHTML=cards(filtered,'grants');grantsHost.hidden=!filtered.length;empty.hidden=!!filtered.length;empty.textContent=q||p?'No hay subvenciones que coincidan con los filtros.':'Todavía no se han añadido subvenciones.'};
+  grantsSearch.addEventListener('input',drawGrants);province.addEventListener('change',drawGrants);drawGrants();
+ }
  const weekly=document.querySelector('#informacion-semanal .af-week-grid');
  if(weekly){const a=(data.articles||[]).find(x=>x.weekly)|| (data.articles||[]).slice(-1)[0];weekly.innerHTML='<article class="af-week-card"><div class="af-week-icon">▤</div><div class="label">ARTÍCULO DE LA SEMANA</div><h3>'+esc(a?.title||'Artículo de la semana')+'</h3><p>'+esc(a?.summary||'El artículo semanal aparecerá aquí cuando se publique.')+'</p>'+(a?'<button class="af-week-placeholder" id="afReadWeekly" type="button">Leer artículo →</button>':'<span class="af-week-placeholder">Artículo pendiente de añadir</span>')+'</article>';
   const read=document.getElementById('afReadWeekly');if(read)read.onclick=()=>showArticle(a);
