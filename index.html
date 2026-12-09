@@ -535,7 +535,7 @@ body{overflow-x:hidden}
 </section>
 <section class="section af-manual-directory" id="subvenciones">
  <div class="section-title"><div><div class="label">AYUDAS Y FINANCIACIÓN</div><h2>Subvenciones y ayudas</h2></div><p>Consulta convocatorias, requisitos, plazos y documentación de interés.</p></div>
- <div class="af-manual-search"><label for="afGrantsSearch">Filtrar por nombre, ámbito o tema</label><input id="afGrantsSearch" type="search" placeholder="Ej. Galicia, dependencia, ayudas…"><label for="afGrantProvince">Ámbito</label><select id="afGrantProvince" aria-label="Filtrar subvenciones por ámbito"><option value="">Todos los ámbitos</option></select></div>
+ <div class="af-manual-search"><label for="afGrantsSearch">Buscar subvenciones</label><input id="afGrantsSearch" type="search" placeholder="Ej. dependencia, ayudas…"></div>
  <div id="afGrantsItems" class="af-manual-grid"></div><p id="afGrantsEmpty" class="af-manual-note" hidden></p>
 </section>
 
@@ -857,7 +857,7 @@ document.addEventListener('click',e=>{const d=document.getElementById('hubDialog
 
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeUrl=s=>{try{if(/^uploads\/[a-z0-9._-]+$/i.test(String(s||'')))return String(s);const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return /^uploads\/[a-z0-9._-]+$/i.test(String(s||''))?String(s):''}};
- const cards=(items,type)=>items.map(x=>'<article class="af-manual-card">'+(safeUrl(x.image)?'<img class="af-card-image" src="'+esc(safeUrl(x.image))+'" alt="" loading="lazy">':'')+'<div class="af-manual-meta">'+esc(x.place||x.province||x.category||x.date||'Recurso')+'</div><h3>'+esc(x.title||x.name)+'</h3><p>'+esc(x.summary||x.description)+'</p>'+(x.date?'<p><b>Vigencia:</b> '+esc(x.date)+'</p>':'')+(type==='associations'?'<button type="button" class="af-map-action" data-af-open-association="'+esc(x.title||x.name)+'">Ver asociación y actividades</button>':'')+(safeUrl(x.url)?'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener noreferrer">Consultar información ↗</a>':'')+(x.pdfUrl&&/^(?:https:\/\/|\/?uploads\/)/i.test(x.pdfUrl)?'<a class="af-map-action" href="'+esc(x.pdfUrl)+'" target="_blank" rel="noopener noreferrer">Ver documento adjunto ↗</a>':'')+'</article>').join('');
+ const cards=(items,type)=>items.map(x=>'<article class="af-manual-card">'+(safeUrl(x.image)?'<img class="af-card-image" src="'+esc(safeUrl(x.image))+'" alt="" loading="lazy">':'')+'<div class="af-manual-meta">'+esc(type==='grants'&&(x.province||x.scope)?'Ámbito: '+(x.province||x.scope):(x.place||x.province||x.category||x.date||'Recurso'))+'</div><h3>'+esc(x.title||x.name)+'</h3><p>'+esc(x.summary||x.description)+'</p>'+(x.date?'<p><b>Vigencia:</b> '+esc(x.date)+'</p>':'')+(type==='associations'?'<button type="button" class="af-map-action" data-af-open-association="'+esc(x.title||x.name)+'">Ver asociación y actividades</button>':'')+(safeUrl(x.url)?'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener noreferrer">Consultar información ↗</a>':'')+(x.pdfUrl&&/^(?:https:\/\/|\/?uploads\/)/i.test(x.pdfUrl)?'<a class="af-map-action" href="'+esc(x.pdfUrl)+'" target="_blank" rel="noopener noreferrer">Ver documento adjunto ↗</a>':'')+'</article>').join('');
  const manual=document.getElementById('afManualItems');
  if(manual){
   const all={associations:data.associations||[],grants:data.grants||[]};let active='associations';
@@ -867,11 +867,9 @@ document.addEventListener('click',e=>{const d=document.getElementById('hubDialog
  const grantsHost=document.getElementById('afGrantsItems');
  if(grantsHost){
   const grants=(data.grants||[]).filter(x=>!x.isDemo);
-  const grantsSearch=document.getElementById('afGrantsSearch'),province=document.getElementById('afGrantProvince'),empty=document.getElementById('afGrantsEmpty');
-  const scopes=[...new Set(grants.map(x=>String(x.province||x.place||x.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
-  scopes.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;province.appendChild(o)});
-  const drawGrants=()=>{const q=(grantsSearch.value||'').trim().toLowerCase(),p=province.value;const filtered=grants.filter(x=>(!p||String(x.province||x.place||x.category||'')===p)&&[x.title,x.name,x.place,x.province,x.summary,x.description,x.category,x.date].join(' ').toLowerCase().includes(q));grantsHost.innerHTML=cards(filtered,'grants');grantsHost.hidden=!filtered.length;empty.hidden=!!filtered.length;empty.textContent=q||p?'No hay subvenciones que coincidan con los filtros.':'Todavía no se han añadido subvenciones.'};
-  grantsSearch.addEventListener('input',drawGrants);province.addEventListener('change',drawGrants);drawGrants();
+  const grantsSearch=document.getElementById('afGrantsSearch'),empty=document.getElementById('afGrantsEmpty');
+  const drawGrants=()=>{const q=(grantsSearch.value||'').trim().toLowerCase();const filtered=grants.filter(x=>[x.title,x.name,x.place,x.province,x.scope,x.summary,x.description,x.category,x.date].join(' ').toLowerCase().includes(q));grantsHost.innerHTML=cards(filtered,'grants');grantsHost.hidden=!filtered.length;empty.hidden=!!filtered.length;empty.textContent=q?'No hay subvenciones que coincidan con la búsqueda.':'Todavía no se han añadido subvenciones.'};
+  grantsSearch.addEventListener('input',drawGrants);drawGrants();
  }
  const weekly=document.querySelector('#informacion-semanal .af-week-grid');
  if(weekly){const a=(data.articles||[]).find(x=>x.weekly)|| (data.articles||[]).slice(-1)[0];weekly.innerHTML='<article class="af-week-card"><div class="af-week-icon">▤</div><div class="label">ARTÍCULO DE LA SEMANA</div><h3>'+esc(a?.title||'Artículo de la semana')+'</h3><p>'+esc(a?.summary||'El artículo semanal aparecerá aquí cuando se publique.')+'</p>'+(a?'<button class="af-week-placeholder" id="afReadWeekly" type="button">Leer artículo →</button>':'<span class="af-week-placeholder">Artículo pendiente de añadir</span>')+'</article>';
