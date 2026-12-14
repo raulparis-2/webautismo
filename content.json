@@ -830,7 +830,25 @@
       "activitySubcategory": "didactic"
     }
   ],
-  "faqs": [],
+  "faqs": [
+    {
+      "id": "faqs-1797275389933",
+      "title": "Preguntas frecuentes",
+      "name": "Preguntas frecuentes",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797275384/autismo-familiar/site-documents/pdf-1797275383316-regntas_recentes_tismo_amiliar-pd.pdf",
+      "date": ""
+    }
+  ],
   "settings": {
     "fontFamily": "Nunito"
   }
