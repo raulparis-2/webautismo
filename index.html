@@ -438,6 +438,26 @@ body{
   #articulos,#profesionales,#recursos{padding:16px 12px;border-radius:17px}
 }
 </style>
+
+<style id="af-header-full-width">
+/* La franja blanca del encabezado ocupa todo el ancho de la pantalla */
+.header{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  padding-left:max(24px,calc((100vw - 1180px)/2 + 24px))!important;
+  padding-right:max(24px,calc((100vw - 1180px)/2 + 24px))!important;
+  box-sizing:border-box!important;
+  background:rgba(255,255,255,.94)!important;
+}
+@media(max-width:900px){
+  .header{padding-left:18px!important;padding-right:18px!important}
+}
+@media(max-width:600px){
+  .header{padding-left:13px!important;padding-right:13px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="header wrap">
