@@ -411,6 +411,33 @@ body{overflow-x:hidden}
 #videos #afHomeAllVideos{display:block!important;margin:16px auto 24px!important;padding:12px 25px!important;border:1px solid #087f96!important;border-radius:10px!important;background:#e8f6f7!important;color:#075d6c!important;font:inherit!important;font-weight:800!important;cursor:pointer!important;width:max-content;max-width:100%;text-align:center}
 #videos #afHomeAllVideos:hover{background:#d5eef1!important}
 </style>
+<style id="af-pastel-background-refresh">
+/* Fondo más cálido y con profundidad, manteniendo la identidad cromática de Autismo Familiar */
+html{background:#f4f9f8}
+body{
+  background-color:#f4f9f8!important;
+  background-image:
+    radial-gradient(ellipse at 8% 12%,rgba(211,235,239,.58) 0,rgba(211,235,239,0) 34%),
+    radial-gradient(ellipse at 92% 34%,rgba(232,222,242,.48) 0,rgba(232,222,242,0) 32%),
+    radial-gradient(ellipse at 16% 78%,rgba(250,229,211,.48) 0,rgba(250,229,211,0) 30%),
+    linear-gradient(145deg,#f7fbfa 0%,#f4f7f8 48%,#fbf7f3 100%)!important;
+  background-attachment:fixed!important;
+}
+.header{background:rgba(255,255,255,.82)!important}
+#articulos,#profesionales,#recursos{
+  border-radius:22px;
+  padding:22px;
+  background:linear-gradient(135deg,rgba(226,243,244,.78) 0%,rgba(245,240,249,.72) 58%,rgba(255,245,235,.68) 100%);
+  border:1px solid rgba(205,226,229,.62);
+}
+#articulos .article,#profesionales .pro,#recursos .resource,
+#profesionales .directory{background:rgba(255,255,255,.88)}
+.app-panel{background:linear-gradient(135deg,#edf7f5 0%,#f1eef8 100%)!important}
+.directory{background:linear-gradient(115deg,#e9f5f5 0%,#f0edf7 100%)!important}
+@media(max-width:600px){
+  #articulos,#profesionales,#recursos{padding:16px 12px;border-radius:17px}
+}
+</style>
 </head>
 <body>
 <header class="header wrap">
