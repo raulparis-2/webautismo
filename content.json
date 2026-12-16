@@ -339,7 +339,7 @@
       "bodyFormat": "html",
       "pdfUrl": "uploads/pdf-1795446245272-l_delo_al_recibir_el_diagnostico_de_atismo-pd.pdf",
       "date": "",
-      "weekly": true
+      "weekly": false
     },
     {
       "id": "articles-1795446943296",
@@ -772,6 +772,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797440922/autismo-familiar/site-documents/pdf-1797440921839-tismo_amiliar_perdida_temporal_del_habla-pd.pdf",
       "date": "",
       "weekly": false
+    },
+    {
+      "id": "articles-1797441686090",
+      "title": "El autismo y la navidad",
+      "name": "El autismo y la navidad",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797441671/autismo-familiar/site-documents/pdf-1797441671478-tismo_amiliar_avidad_articlo_completo-pd.pdf",
+      "date": "",
+      "weekly": true
     }
   ],
   "guides": [
