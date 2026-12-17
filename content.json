@@ -812,31 +812,10 @@
   ],
   "guides": [
     {
-      "id": "guia-1",
-      "title": "Comunicación y lenguaje",
-      "summary": "Ideas para facilitar la comunicación respetando la forma de expresarse de cada persona.",
-      "body": "<p>La comunicación puede ser verbal, gestual, visual, escrita o apoyada por herramientas específicas. Lo importante es respetar la forma de comunicarse de cada persona.</p><ul><li>Usa frases claras y deja tiempo para responder.</li><li>Apoya las instrucciones con imágenes o gestos si ayuda.</li><li>Valora cualquier forma de comunicación funcional.</li></ul>",
-      "name": "Comunicación y lenguaje",
-      "category": "",
-      "description": "Ideas para facilitar la comunicación respetando la forma de expresarse de cada persona.",
-      "url": "",
-      "image": "",
-      "video": "",
-      "bodyFormat": "html",
-      "pdfUrl": "",
-      "date": ""
-    },
-    {
       "id": "guia-2",
       "title": "Rutinas y anticipación",
       "summary": "Cómo preparar cambios, organizar el día y reducir la incertidumbre.",
       "body": "<p>Anticipar lo que va a ocurrir puede hacer que los cambios sean más comprensibles.</p><ul><li>Divide el día en pasos pequeños.</li><li>Avisa de los cambios con tiempo.</li><li>Explica qué cambia y qué se mantiene.</li></ul>"
-    },
-    {
-      "id": "guia-3",
-      "title": "Momentos de desregulación",
-      "summary": "Qué hacer antes, durante y después para priorizar seguridad y calma.",
-      "body": "<p>Durante una situación de desregulación, prioriza la seguridad, reduce estímulos cuando sea posible y evita exigir explicaciones en ese momento.</p>"
     },
     {
       "id": "guia-4",
@@ -893,6 +872,23 @@
       "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
       "bodyFormat": "html",
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797439165/autismo-familiar/site-documents/pdf-1797439165330-omnicacion_y_lengaje_en_el_atismo-pd.pdf",
+      "date": ""
+    },
+    {
+      "id": "guides-1797533388534",
+      "title": "Autismo y los momentos de desregulación",
+      "name": "Autismo y los momentos de desregulación",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797533381/autismo-familiar/site-documents/pdf-1797533381133-tismo_y_momentos_de_desreglacion-pd.pdf",
       "date": ""
     }
   ],
