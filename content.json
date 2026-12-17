@@ -790,6 +790,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797441671/autismo-familiar/site-documents/pdf-1797441671478-tismo_amiliar_avidad_articlo_completo-pd.pdf",
       "date": "",
       "weekly": true
+    },
+    {
+      "id": "articles-1797532495311",
+      "title": "La soledad de los padres con personas con autismo",
+      "name": "La soledad de los padres con personas con autismo",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797532487/autismo-familiar/site-documents/pdf-1797532486391-tismo_y_la_soledad_de_los_padres-pd.pdf",
+      "date": "",
+      "weekly": false
     }
   ],
   "guides": [
