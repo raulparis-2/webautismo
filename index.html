@@ -1660,6 +1660,96 @@ window.afRenderContentBody=function(item,fallback){
  document.addEventListener("click",async function(e){const b=e.target.closest("#app-articles [data-app-article],#app-articles .app-article-card");if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();try{const list=await getArticles();const raw=b.getAttribute("data-app-article");const i=raw!==null?Number(raw):Array.from(b.parentElement.children).indexOf(b);const a=list[i];if(!a)throw Error("No se encontró el artículo seleccionado");show(a);}catch(err){console.error("Error al abrir artículo en la app:",err);}},true);
 })();
 </script>
+
+<style id="af-readable-library-fix">
+#articulos.af-articles-expanded .article-grid>article{display:flex!important}
+#articulos.af-articles-expanded #afHomeAllArticles{background:#164f61!important;color:#fff!important}
+.af-content-items.af-resource-open{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.af-content-item{min-width:0;background:#fff;border:1px solid #dce9eb;border-radius:14px;padding:17px;box-shadow:0 5px 18px #16485c0b}
+.af-content-item h4{font-size:16px;color:#16485c;margin:0 0 8px}
+.af-content-item p{font-size:13px;line-height:1.65;color:#5d737b}
+.af-content-item details>div{font-size:14px;line-height:1.75;color:#435f69;overflow-wrap:anywhere}
+.af-content-item iframe.af-inline-pdf{display:block;width:100%;height:650px;border:1px solid #dce9eb;border-radius:10px;background:#f5f8f8;margin-top:12px}
+.af-content-item .af-read-content{margin-top:12px}
+@media(max-width:600px){.af-content-item iframe.af-inline-pdf{height:72vh;min-height:440px}}
+</style>
+<script id="af-articles-expand-and-readable-library">
+(function(){
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function setupArticles(){
+  const section=document.getElementById('articulos'),button=document.getElementById('afHomeAllArticles');
+  if(!section||!button)return;
+  button.onclick=function(){
+   const expanded=section.classList.toggle('af-articles-expanded');
+   button.textContent=expanded?'Ver menos ↑':'Ver todos los artículos →';
+   button.setAttribute('aria-expanded',String(expanded));
+   if(!expanded)section.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+ }
+ function renderBody(item){
+  if(typeof window.afRenderContentBody==='function'){
+   try{return window.afRenderContentBody(item,'<p>'+esc(item.summary||item.description||'')+'</p>')}catch(e){}
+  }
+  const raw=item.body||item.content||'';
+  if(item.bodyFormat==='plain')return '<p>'+esc(raw).replace(/\r?\n/g,'<br>')+'</p>';
+  return raw||'<p>'+esc(item.summary||item.description||'No hay texto adicional publicado.')+'</p>';
+ }
+ function pdfViewer(url){
+  if(!url||!/^https?:\/\//i.test(url))return '';
+  const safe=esc(url);
+  return '<div class="af-read-content"><strong>Documento completo</strong><iframe class="af-inline-pdf" title="Documento PDF" loading="lazy" src="'+safe+'#toolbar=1&navpanes=0&view=FitH"></iframe><p><a href="'+safe+'" target="_blank" rel="noopener noreferrer">Abrir o descargar el documento ↗</a></p></div>';
+ }
+ window.afNavigateResource=function(id){
+  if(id==='profesionales'){
+   const p=document.getElementById('profesionales');if(p){p.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#profesionales')}return;
+  }
+  const root=document.getElementById('recursos');if(!root)return;
+  let target=document.getElementById(id);
+  if(!target){target=document.createElement('div');target.id=id;target.className='af-content-items';root.appendChild(target)}
+  const wasOpen=target.classList.contains('af-resource-open')&&target.style.display!=='none';
+  root.querySelectorAll('.af-content-items').forEach(el=>{el.classList.remove('af-resource-open');el.style.display='none'});
+  if(wasOpen){history.replaceState(null,'','#recursos');return}
+  target.classList.add('af-resource-open');target.style.display='grid';
+  target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#recursos');
+  if(target.dataset.loaded==='1')return;
+  target.innerHTML='<p class="muted">Cargando contenidos…</p>';
+  const key=id==='af-list-resources'?'guides':id.replace('af-list-','');
+  fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No se pudo cargar content.json');return r.json()}).then(data=>{
+   const items=(data[key]||[]).filter(x=>x&&!x.isDemo);
+   if(!items.length){target.innerHTML='<p class="muted">Todavía no hay contenidos publicados en este apartado.</p>';target.dataset.loaded='1';return}
+   const card=x=>{
+    const title=esc(x.title||x.name||'Contenido');
+    const summary=esc(x.summary||x.description||'');
+    const image=/^https?:\/\//i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy" style="width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin-bottom:10px">':'';
+    const raw=renderBody(x);
+    const hasBody=!!(x.body||x.content||x.pdfUrl);
+    const reader=hasBody?'<details class="af-read-content"><summary style="cursor:pointer;color:#087f96;font-weight:800;padding:9px 0">Leer contenido completo</summary><div style="margin-top:10px">'+raw+'</div></details>':'';
+    const pdf=x.pdfUrl?pdfViewer(x.pdfUrl):'';
+    const link=x.url&&/^https?:\/\//i.test(x.url)?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace relacionado ↗</a></p>':'';
+    return '<article class="af-content-item">'+image+'<h4>'+title+'</h4>'+(summary?'<p>'+summary+'</p>':'')+reader+pdf+link+'</article>';
+   };
+   if(key==='activities'){
+    target.innerHTML='<div class="af-activity-filter-bar" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 15px"><strong style="margin-right:8px">Filtrar actividades:</strong><button type="button" data-af-filter="all">Todas</button><button type="button" data-af-filter="indoor">Indoor</button><button type="button" data-af-filter="outdoor">Aire libre</button></div><div class="af-indoor-subfilters" style="grid-column:1/-1;display:none;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button type="button" data-af-subfilter="all">Todo indoor</button><button type="button" data-af-subfilter="didactic">Material didáctico</button><button type="button" data-af-subfilter="leisure">Material de ocio</button></div><div class="af-activity-filter-results" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"></div>';
+    const bar=target.querySelector('.af-activity-filter-bar'),sub=target.querySelector('.af-indoor-subfilters'),results=target.querySelector('.af-activity-filter-results');
+    let subfilter='all',filter='all';
+    const draw=()=>{
+     sub.style.display=filter==='indoor'?'flex':'none';
+     bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.afFilter===filter;b.style.cssText='padding:10px 15px;border:1px solid #087f96;border-radius:9px;cursor:pointer;background:'+(on?'#087f96':'#fff')+';color:'+(on?'#fff':'#075d6c')});
+     sub.querySelectorAll('button').forEach(b=>{const on=b.dataset.afSubfilter===subfilter;b.style.cssText='padding:9px 13px;border:1px solid #087f96;border-radius:9px;cursor:pointer;background:'+(on?'#087f96':'#fff')+';color:'+(on?'#fff':'#075d6c')});
+     const filtered=items.filter(x=>filter==='all'||(x.activityCategory==='indoor'?'indoor':'outdoor')===filter).filter(x=>filter!=='indoor'||subfilter==='all'||(x.activitySubcategory==='leisure'?'leisure':'didactic')===subfilter);
+     results.innerHTML=filtered.length?filtered.map(card).join(''):'<p class="muted">No hay actividades en esta categoría.</p>';
+    };
+    bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.afFilter;subfilter='all';draw()}));
+    sub.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{subfilter=b.dataset.afSubfilter;draw()}));
+    draw();
+   }else target.innerHTML=items.map(card).join('');
+   target.dataset.loaded='1';
+  }).catch(()=>{target.innerHTML='<p class="muted">No se pudieron cargar los contenidos. Inténtalo de nuevo.</p>'});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupArticles);else setupArticles();
+})();
+</script>
+
 </body>
 </html>
 <style id="article-photo-fix">
