@@ -1614,7 +1614,25 @@ window.afRenderContentBody=function(item,fallback){
 </script>
 
 <script id="af-open-all-articles-fix">
-// El botón de portada se gestiona por el controlador de expansión inferior.
+(function(){
+ function openAllArticles(e){
+  const trigger=e.target.closest('#afHomeAllArticles, #articulos .section-title a[href="#app-articles"]');
+  if(!trigger)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const main=document.getElementById('inicio');
+  const app=document.querySelector('.app-panel');
+  const page=document.getElementById('app-articles');
+  if(!main||!app||!page){console.error('No se encuentra la sección de artículos de la app');return}
+  main.classList.add('app-open');
+  document.querySelectorAll('.app-subpage').forEach(el=>{el.classList.remove('on');el.style.display='none'});
+  page.classList.add('on');
+  page.style.display='block';
+  app.style.display='block';
+  history.replaceState(null,'','#app-articles');
+  requestAnimationFrame(()=>{app.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>page.scrollIntoView({behavior:'smooth',block:'start'}),120)});
+ }
+ document.addEventListener('click',openAllArticles,true);
+})();
 </script>
 <script id="af-articles-deeplink-fix">
 (function(){
@@ -1731,29 +1749,6 @@ window.afRenderContentBody=function(item,fallback){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupArticles);else setupArticles();
 })();
 </script>
-
-
-<style id="af-final-functional-fixes">
-/* Mostrar realmente todos los artículos al expandir; la regla de límite inicial deja de ocultarlos. */
-#articulos.af-articles-expanded:not(.af-article-searching) .article-grid>article,
-#articulos.af-articles-expanded .article-grid>article:nth-child(n+3){display:flex!important;visibility:visible!important;opacity:1!important}
-#articulos:not(.af-articles-expanded):not(.af-article-searching) .article-grid>article:nth-child(n+3){display:none!important}
-#articulos #afHomeAllArticles{display:block!important}
-#articulos.af-articles-expanded #afHomeAllArticles{margin-top:22px}
-/* Lectura completa: no truncar el texto desplegado ni los documentos. */
-.af-content-items.af-resource-open{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.af-content-item p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important}
-.af-content-item details[open] .af-read-content,
-.af-content-item details[open] div{max-height:none!important;overflow:visible!important}
-.af-content-item iframe.af-inline-pdf{width:100%;height: min(78vh,850px);min-height:480px;border:1px solid #dce9eb;border-radius:12px;background:#f7fbfb}
-.af-content-item img{max-width:100%;height:auto}
-.af-social-section{display:block!important;visibility:visible!important}
-.af-social-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.af-social-card{animation:afSocialRise .65s both}
-@media(max-width:760px){.af-social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:360px){.af-social-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.af-social-card{animation:none!important;transition:none!important}}
-</style>
 
 </body>
 </html>
@@ -2181,6 +2176,53 @@ window.afRenderContentBody=function(item,fallback){
 .af-show-more[hidden]{display:none!important}
 </style>
 <script id="af-resource-navigation-fix">
-// Se conserva window.afNavigateResource del lector completo definido anteriormente.
+function afNavigateResource(id){
+  if(id==='profesionales'){
+    const pros=document.getElementById('profesionales');
+    if(pros){pros.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#profesionales');}
+    return;
+  }
+  const resources=document.getElementById('recursos');
+  if(!resources)return;
+  let target=document.getElementById(id);
+  if(!target){target=document.createElement('div');target.id=id;target.className='af-content-items';resources.appendChild(target);}
+  const wasOpen=target.classList.contains('af-resource-open')&&target.style.display!=='none';
+  resources.querySelectorAll('.af-content-items').forEach(el=>{el.classList.remove('af-resource-open');el.style.display='none';});
+  if(wasOpen){history.replaceState(null,'','#recursos');return;}
+  target.classList.add('af-resource-open');target.style.display='grid';
+  target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#recursos');
+  if(target.dataset.loaded==='1')return;
+  target.innerHTML='<p class="muted">Cargando documentos…</p>';
+  const key=id==='af-list-resources'?'guides':id.replace('af-list-','');
+  fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+    const items=(data[key]||[]).filter(x=>!x.isDemo);
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    if(key==='activities'){
+      target.innerHTML='<div class="af-activity-filter-bar" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 15px"><strong style="margin-right:8px">Filtrar actividades:</strong><button type="button" data-af-filter="all">Todas</button><button type="button" data-af-filter="indoor">Indoor</button><button type="button" data-af-filter="outdoor">Aire libre</button></div><div class="af-indoor-subfilters" style="grid-column:1/-1;display:none;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button type="button" data-af-subfilter="all">Todo indoor</button><button type="button" data-af-subfilter="didactic">Material didáctico</button><button type="button" data-af-subfilter="leisure">Material de ocio</button></div><div class="af-activity-filter-results" style="grid-column:1/-1;display:grid;gap:14px"></div>';
+      const buttons=[...target.querySelectorAll('[data-af-filter]')],results=target.querySelector('.af-activity-filter-results');
+      let subfilter='all';const subbar=target.querySelector('.af-indoor-subfilters');const subbuttons=[...target.querySelectorAll('[data-af-subfilter]')];const show=filter=>{subbar.style.display=filter==='indoor'?'flex':'none';subbuttons.forEach(b=>{const active=b.dataset.afSubfilter===subfilter;b.setAttribute('aria-pressed',String(active));b.style.cssText='padding:9px 13px;border:1px solid #087f96;border-radius:9px;cursor:pointer;background:'+(active?'#087f96':'#fff')+';color:'+(active?'#fff':'#075d6c')});
+        buttons.forEach(b=>{const active=b.dataset.afFilter===filter;b.setAttribute('aria-pressed',String(active));b.style.cssText='padding:10px 16px;border:1px solid #087f96;border-radius:9px;cursor:pointer;font-weight:700;background:'+(active?'#087f96':'#fff')+';color:'+(active?'#fff':'#075d6c')});
+        const filtered=items.filter(x=>filter==='all'||(x.activityCategory==='indoor'?'indoor':'outdoor')===filter).filter(x=>filter!=='indoor'||subfilter==='all'||(x.activitySubcategory==='leisure'?'leisure':'didactic')===subfilter);
+        results.innerHTML=filtered.length?filtered.map(x=>{
+          const image=/^https?:\/\//i.test(x.image||'')||/^uploads\/[a-z0-9._-]+$/i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:9px;margin-bottom:10px">':'';
+          const body=x.body?'<details style="margin-top:10px"><summary style="cursor:pointer;color:#087f96;font-weight:800">Ver actividad completa</summary><div style="margin-top:12px;line-height:1.65">'+(typeof window.afRenderContentBody==='function'?window.afRenderContentBody(x,'<p>'+esc(x.summary||x.description||'')+'</p>'):esc(x.summary||x.description||''))+'</div></details>':'';
+          const pdf=x.pdfUrl?'<a href="'+esc(x.pdfUrl)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px">Ver o descargar PDF</a>':'';
+          const url=x.url&&/^https?:\/\//i.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px">Abrir enlace</a>':'';
+          return '<article class="af-content-item">'+image+'<h4>'+esc(x.title||x.name||'Actividad')+'</h4><p>'+esc(x.summary||x.description||'')+'</p>'+body+pdf+url+'</article>';
+        }).join(''):'<p class="muted">No hay actividades en esta categoría.</p>';
+      };
+      buttons.forEach(b=>b.addEventListener('click',()=>{subfilter='all';show(b.dataset.afFilter)}));subbuttons.forEach(b=>b.addEventListener('click',()=>{subfilter=b.dataset.afSubfilter;show('indoor')}));
+      show('all');target.dataset.loaded='1';return;
+    }
+    target.innerHTML=items.length?items.map((x,i)=>{
+      const image=/^https?:\/\//i.test(x.image||'')||/^uploads\/[a-z0-9._-]+$/i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:9px;margin-bottom:10px">':'';
+      const body=x.body?'<details style="margin-top:10px"><summary style="cursor:pointer;color:#087f96;font-weight:800">Leer guía o documento</summary><div style="margin-top:12px;line-height:1.65">'+(typeof window.afRenderContentBody==='function'?window.afRenderContentBody(x,'<p>'+esc(x.summary||x.description||'')+'</p>'):esc(x.summary||x.description||''))+'</div></details>':'';
+      const pdf=x.pdfUrl&&/^https?:\/\//i.test(x.pdfUrl)?'<a href="'+esc(x.pdfUrl)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px">Ver o descargar PDF ↗</a>':'';
+      const url=x.url&&/^https?:\/\//i.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:10px 0 0 12px">Abrir enlace ↗</a>':'';
+      return '<article class="af-content-item">'+image+'<h4>'+esc(x.title||x.name||'Guía o documento')+'</h4><p>'+esc(x.summary||x.description||'')+'</p>'+body+pdf+url+'</article>';
+    }).join(''):'<p class="muted">Todavía no hay guías o documentos publicados en este apartado.</p>';
+    target.dataset.loaded='1';
+  }).catch(()=>{target.innerHTML='<p class="muted">No se pudieron cargar los documentos. Inténtalo de nuevo.</p>';});
+}
 </script>
 
