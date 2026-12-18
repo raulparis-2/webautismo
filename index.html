@@ -1796,11 +1796,22 @@ window.afRenderContentBody=function(item,fallback){
       const downloadSource=item.pdfUrl||item.image||item.url||'';
       const downloadUrl=downloadSource?( /^https?:\/\//i.test(downloadSource)?downloadSource:('/'+downloadSource.replace(/^\/+/,'')) ):'';
       const audioSource=[item.title||item.name,item.summary,item.description,item.body].filter(Boolean).join('. ').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
-      modal.querySelector('[data-link]').innerHTML=(downloadUrl?'<a class="af-info-action" href="'+esc(downloadUrl)+'" download target="_blank" rel="noopener noreferrer">↓ Descargar contenido</a>':'<span class="af-info-unavailable">Archivo descargable no disponible</span>')+(item.url?'<a class="af-info-action" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>':'')+'<button type="button" class="af-info-action" data-af-speak>▶ Escuchar</button><button type="button" class="af-info-action" data-af-stop>■ Detener audio</button>';
-      const speakButton=modal.querySelector('[data-af-speak]');
-      const stopButton=modal.querySelector('[data-af-stop]');
-      if(speakButton)speakButton.onclick=()=>{if(!('speechSynthesis' in window)){alert('La lectura en voz alta no está disponible en este navegador.');return;}window.speechSynthesis.cancel();const clean=audioSource.replace(/Consulta el documento PDF completo[^.]*\.?/gi,'').trim();const utterance=new SpeechSynthesisUtterance(clean||item.title||'Contenido sin texto disponible');utterance.lang='es-ES';utterance.rate=0.95;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^es(-|_)?(ES)?$/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(voice)utterance.voice=voice;window.speechSynthesis.speak(utterance);};
-      if(stopButton)stopButton.onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();};
+      modal.querySelector('[data-link]').innerHTML=(downloadUrl?'<a class="af-info-action" href="'+esc(downloadUrl)+'" download target="_blank" rel="noopener noreferrer">↓ Descargar contenido</a>':'<span class="af-info-unavailable">Archivo descargable no disponible</span>')+(item.url?'<a class="af-info-action" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>':'')+'<button type="button" class="af-info-action" data-af-speak>▶ Reproducir</button><button type="button" class="af-info-action" data-af-pause disabled>Ⅱ Pausar</button><button type="button" class="af-info-action" data-af-stop>■ Detener</button><label class="af-info-voice-label">Voz <select data-af-voice><option value="">Automática</option></select></label><span class="af-info-audio-status" data-af-audio-status role="status">Listo para reproducir</span><div class="af-info-progress"><span data-af-progress></span></div>';
+      const speakButton=modal.querySelector('[data-af-speak]'),pauseButton=modal.querySelector('[data-af-pause]'),stopButton=modal.querySelector('[data-af-stop]');
+      const audioStatus=modal.querySelector('[data-af-audio-status]'),progress=modal.querySelector('[data-af-progress]'),voiceSelect=modal.querySelector('[data-af-voice]');
+      const synth=window.speechSynthesis;
+      let audioGeneration=0,audioChunks=[],audioIndex=0,audioActive=false,audioPaused=false;
+      const setStatus=t=>{audioStatus.textContent=t};
+      const fillVoices=()=>{if(!synth)return;const previous=voiceSelect.value;voiceSelect.innerHTML='<option value="">Automática</option>';synth.getVoices().filter(v=>/^es(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>((/es[-_]ES/i.test(b.lang)?2:0)+(/natural|neural|premium|enhanced/i.test(b.name)?3:0))-((/es[-_]ES/i.test(a.lang)?2:0)+(/natural|neural|premium|enhanced/i.test(a.name)?3:0))).forEach(v=>voiceSelect.add(new Option(v.name+' ('+v.lang+')',v.voiceURI)));if([...voiceSelect.options].some(o=>o.value===previous))voiceSelect.value=previous};
+      fillVoices();if(synth)synth.addEventListener?.('voiceschanged',fillVoices);
+      const resetAudio=(message)=>{audioGeneration++;audioActive=false;audioPaused=false;audioChunks=[];audioIndex=0;if(synth)synth.cancel();pauseButton.disabled=true;pauseButton.textContent='Ⅱ Pausar';progress.style.width='0%';if(message)setStatus(message)};
+      const splitAudio=text=>{const out=[];for(const p of text.split(/\n+/)){const sentences=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('es',{granularity:'sentence'}).segment(p),x=>x.segment):(p.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]);for(const sentence of sentences){let rest=sentence.trim();while(rest.length>210){let cut=Math.max(rest.lastIndexOf(',',200),rest.lastIndexOf(';',200),rest.lastIndexOf(' ',200));if(cut<80)cut=200;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim()}if(rest)out.push(rest)}}return out};
+      const speakNext=(id)=>{if(id!==audioGeneration||!audioActive||audioPaused)return;if(audioIndex>=audioChunks.length){audioActive=false;pauseButton.disabled=true;progress.style.width='100%';setStatus('Lectura finalizada');return}const chunk=audioChunks[audioIndex],u=new SpeechSynthesisUtterance(chunk);u.lang='es-ES';u.rate=.97;const voices=synth.getVoices().filter(v=>/^es(?:[-_]|$)/i.test(v.lang));const selected=voices.find(v=>v.voiceURI===voiceSelect.value)||voices.find(v=>/es[-_]ES/i.test(v.lang))||voices[0];if(selected){u.voice=selected;u.lang=selected.lang}u.onstart=()=>{if(id===audioGeneration)setStatus('Reproduciendo…')};u.onend=()=>{if(id!==audioGeneration)return;audioIndex++;progress.style.width=Math.round(audioIndex/audioChunks.length*100)+'%';setTimeout(()=>speakNext(id),120)};u.onerror=e=>{if(id!==audioGeneration||e.error==='canceled'||e.error==='interrupted')return;audioActive=false;pauseButton.disabled=true;setStatus('No se pudo reproducir el audio. Comprueba las voces del dispositivo.')};synth.speak(u)};
+      speakButton.onclick=()=>{if(!synth||!window.SpeechSynthesisUtterance){setStatus('La lectura por voz no está disponible en este navegador.');return}resetAudio();const clean=audioSource.replace(/Consulta el documento PDF completo[^.]*\.?/gi,'').trim();if(clean.length<10){setStatus('No hay texto disponible para escuchar.');return}audioChunks=splitAudio(clean);audioActive=true;pauseButton.disabled=false;const id=audioGeneration;setStatus('Preparando audio…');speakNext(id)};
+      pauseButton.onclick=()=>{if(!audioActive)return;if(audioPaused){audioPaused=false;synth.resume();pauseButton.textContent='Ⅱ Pausar';setStatus('Reanudando…')}else{audioPaused=true;synth.pause();pauseButton.textContent='▶ Reanudar';setStatus('En pausa')}};
+      stopButton.onclick=()=>resetAudio('Reproducción detenida');
+      modal.querySelector('[data-body]').querySelectorAll('iframe').forEach(frame=>{frame.style.width='100%';frame.style.maxWidth='100%';frame.style.minHeight='min(70vh,680px)';frame.style.border='0';});
+      modal.querySelector('[data-body]').querySelectorAll('img').forEach(img=>{img.style.maxWidth='100%';img.style.height='auto';});
       modal.querySelector('[data-body]').querySelectorAll('iframe').forEach(frame=>{frame.style.width='100%';frame.style.maxWidth='100%';frame.style.minHeight='min(70vh,680px)';frame.style.border='0';});
       modal.querySelector('[data-body]').querySelectorAll('img').forEach(img=>{img.style.maxWidth='100%';img.style.height='auto';});
       modal.style.display='flex';document.body.style.overflow='hidden';
@@ -1829,6 +1840,15 @@ window.afRenderContentBody=function(item,fallback){
 @media(max-width:600px){#afInfographicModal [data-link]{display:grid;grid-template-columns:1fr 1fr}#afInfographicModal .af-info-action{font-size:13px;padding:12px 9px}}
 </style>
 
+
+<style id="af-infographic-full-audio-controls">
+#afInfographicModal [data-link] .af-info-audio-status{font-size:13px;color:#526d76;align-self:center;min-width:120px}
+#afInfographicModal .af-info-voice-label{display:flex;align-items:center;gap:7px;font-size:13px;color:#526d76}
+#afInfographicModal .af-info-voice-label select{max-width:210px;border:1px solid #cbdde1;border-radius:8px;padding:8px;background:#fff;color:#315865}
+#afInfographicModal .af-info-progress{height:6px;flex:1 0 100%;background:#e2eff1;border-radius:9px;overflow:hidden}
+#afInfographicModal .af-info-progress span{display:block;width:0;height:100%;background:#1599aa;transition:width .2s}
+#afInfographicModal [data-af-pause]:disabled{opacity:.45;cursor:not-allowed}
+</style>
 </body>
 </html>
 <style id="article-photo-fix">
