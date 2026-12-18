@@ -1787,14 +1787,32 @@ window.afRenderContentBody=function(item,fallback){
         modal.onclick=e=>{if(e.target===modal){modal.style.display='none';document.body.style.overflow=''}};
       }
       modal.querySelector('[data-title]').textContent=item.title||item.name||'Infografía';
-      modal.querySelector('[data-image]').innerHTML=item.image?'<img src="'+esc(item.image)+'" alt="" style="max-width:100%;height:auto;border-radius:12px;margin:12px 0">':'';
-      modal.querySelector('[data-body]').textContent=item.body||item.summary||item.description||'Contenido pendiente.';
+      const imageUrl=item.image||'';
+      modal.querySelector('[data-image]').innerHTML=imageUrl?'<img src="'+esc(imageUrl)+'" alt="Imagen de '+esc(item.title||'la infografía')+'" style="display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:12px;margin:14px auto">':'';
+      const fallback='<div class="af-infographic-text">'+(item.summary||item.description||'Contenido pendiente.')+'</div>';
+      let rendered='';
+      try{rendered=typeof window.afRenderContentBody==='function'?window.afRenderContentBody(item,fallback):((item.bodyFormat==='plain')?'<p>'+esc(item.body||item.summary||item.description||'')+'</p>':(item.body||fallback));}catch(e){rendered=item.body||fallback;}
+      modal.querySelector('[data-body]').innerHTML=rendered||fallback;
       modal.querySelector('[data-link]').innerHTML=item.url?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a>':'';
+      modal.querySelector('[data-body]').querySelectorAll('iframe').forEach(frame=>{frame.style.width='100%';frame.style.maxWidth='100%';frame.style.minHeight='min(70vh,680px)';frame.style.border='0';});
+      modal.querySelector('[data-body]').querySelectorAll('img').forEach(img=>{img.style.maxWidth='100%';img.style.height='auto';});
       modal.style.display='flex';document.body.style.overflow='hidden';
     }));
   }catch(error){root.innerHTML='<p class="af-article-empty">No se ha podido cargar el contenido. Recarga la página.</p>';console.error(error);}
 })();
 </script>
+
+<style id="af-infographic-modal-responsive">
+#afInfographicModal{box-sizing:border-box;padding:12px!important;align-items:flex-start!important;justify-content:center!important;-webkit-overflow-scrolling:touch}
+#afInfographicModal>div{box-sizing:border-box;width:min(100%,820px)!important;max-width:820px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:clamp(16px,4vw,30px)!important;margin:auto 0!important;overscroll-behavior:contain}
+#afInfographicModal [data-title]{font-size:clamp(21px,4vw,30px);line-height:1.25;margin:14px 42px 16px 0;overflow-wrap:anywhere}
+#afInfographicModal [data-body]{font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+#afInfographicModal [data-body] p{margin:0 0 14px}
+#afInfographicModal [data-body] img,#afInfographicModal [data-image] img{display:block;max-width:100%!important;height:auto!important;object-fit:contain}
+#afInfographicModal [data-body] iframe{display:block;width:100%!important;max-width:100%;height:min(70vh,680px);border:0}
+#afInfographicModal [data-close]{position:sticky;top:0;float:right;z-index:3}
+@media(max-width:600px){#afInfographicModal{padding:7px!important}#afInfographicModal>div{max-height:calc(100dvh - 14px)!important;padding:17px 14px!important;border-radius:14px!important}#afInfographicModal [data-body]{font-size:14px;line-height:1.65}#afInfographicModal [data-body] iframe{height:68vh;min-height:420px}}
+</style>
 
 </body>
 </html>
