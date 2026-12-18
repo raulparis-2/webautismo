@@ -942,6 +942,25 @@
       "date": "",
       "activityCategory": "indoor",
       "activitySubcategory": "didactic"
+    },
+    {
+      "id": "activities-1797616468424",
+      "title": "El autismo y las actividades al aire libre",
+      "name": "El autismo y las actividades al aire libre",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797616460/autismo-familiar/site-documents/pdf-1797616460056-actividades_aire_libre_atismo_amiliar-pd.pdf",
+      "date": "",
+      "activityCategory": "outdoor",
+      "activitySubcategory": ""
     }
   ],
   "faqs": [
