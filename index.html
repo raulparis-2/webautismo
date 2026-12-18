@@ -1793,7 +1793,14 @@ window.afRenderContentBody=function(item,fallback){
       let rendered='';
       try{rendered=typeof window.afRenderContentBody==='function'?window.afRenderContentBody(item,fallback):((item.bodyFormat==='plain')?'<p>'+esc(item.body||item.summary||item.description||'')+'</p>':(item.body||fallback));}catch(e){rendered=item.body||fallback;}
       modal.querySelector('[data-body]').innerHTML=rendered||fallback;
-      modal.querySelector('[data-link]').innerHTML=item.url?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a>':'';
+      const downloadSource=item.pdfUrl||item.image||item.url||'';
+      const downloadUrl=downloadSource?( /^https?:\/\//i.test(downloadSource)?downloadSource:('/'+downloadSource.replace(/^\/+/,'')) ):'';
+      const audioSource=[item.title||item.name,item.summary,item.description,item.body].filter(Boolean).join('. ').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+      modal.querySelector('[data-link]').innerHTML=(downloadUrl?'<a class="af-info-action" href="'+esc(downloadUrl)+'" download target="_blank" rel="noopener noreferrer">↓ Descargar contenido</a>':'<span class="af-info-unavailable">Archivo descargable no disponible</span>')+(item.url?'<a class="af-info-action" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>':'')+'<button type="button" class="af-info-action" data-af-speak>▶ Escuchar</button><button type="button" class="af-info-action" data-af-stop>■ Detener audio</button>';
+      const speakButton=modal.querySelector('[data-af-speak]');
+      const stopButton=modal.querySelector('[data-af-stop]');
+      if(speakButton)speakButton.onclick=()=>{if(!('speechSynthesis' in window)){alert('La lectura en voz alta no está disponible en este navegador.');return;}window.speechSynthesis.cancel();const clean=audioSource.replace(/Consulta el documento PDF completo[^.]*\.?/gi,'').trim();const utterance=new SpeechSynthesisUtterance(clean||item.title||'Contenido sin texto disponible');utterance.lang='es-ES';utterance.rate=0.95;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^es(-|_)?(ES)?$/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(voice)utterance.voice=voice;window.speechSynthesis.speak(utterance);};
+      if(stopButton)stopButton.onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();};
       modal.querySelector('[data-body]').querySelectorAll('iframe').forEach(frame=>{frame.style.width='100%';frame.style.maxWidth='100%';frame.style.minHeight='min(70vh,680px)';frame.style.border='0';});
       modal.querySelector('[data-body]').querySelectorAll('img').forEach(img=>{img.style.maxWidth='100%';img.style.height='auto';});
       modal.style.display='flex';document.body.style.overflow='hidden';
@@ -1812,6 +1819,14 @@ window.afRenderContentBody=function(item,fallback){
 #afInfographicModal [data-body] iframe{display:block;width:100%!important;max-width:100%;height:min(70vh,680px);border:0}
 #afInfographicModal [data-close]{position:sticky;top:0;float:right;z-index:3}
 @media(max-width:600px){#afInfographicModal{padding:7px!important}#afInfographicModal>div{max-height:calc(100dvh - 14px)!important;padding:17px 14px!important;border-radius:14px!important}#afInfographicModal [data-body]{font-size:14px;line-height:1.65}#afInfographicModal [data-body] iframe{height:68vh;min-height:420px}}
+</style>
+
+<style id="af-infographic-download-audio">
+#afInfographicModal [data-link]{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+#afInfographicModal .af-info-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;padding:11px 15px;background:#087f8c;color:#fff!important;font:600 14px inherit;text-decoration:none!important;cursor:pointer}
+#afInfographicModal .af-info-action:hover{background:#075e69}
+#afInfographicModal .af-info-unavailable{font-size:13px;color:#71858b;align-self:center}
+@media(max-width:600px){#afInfographicModal [data-link]{display:grid;grid-template-columns:1fr 1fr}#afInfographicModal .af-info-action{font-size:13px;padding:12px 9px}}
 </style>
 
 </body>
