@@ -1449,7 +1449,7 @@ window.afRenderContentBody=function(item,fallback){
       const pdfjs=await pdfLibPromise;
       pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
       const pdf=await pdfjs.getDocument({url:el.dataset.pdfUrl}).promise;
-      status.textContent='Documento de '+pdf.numPages+' página(s)';
+      status.hidden=true;status.textContent='';
       const extracted=[];
       for(let i=1;i<=pdf.numPages;i++){
         const page=await pdf.getPage(i),tc=await page.getTextContent(),view=page.getViewport({scale:1});let line='',lines=[];
@@ -1473,9 +1473,9 @@ window.afRenderContentBody=function(item,fallback){
         await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
       }
     }catch(e){
-      status.textContent='No se pudo mostrar el PDF aquí. Pulsa «Abrir o descargar PDF» para verlo completo.';
+      status.hidden=true;status.textContent='';
       const iframe=document.createElement('iframe');
-      iframe.src=el.dataset.pdfUrl;iframe.title='Documento PDF';
+      iframe.src=el.dataset.pdfUrl+'#toolbar=0&navpanes=0&view=FitH';iframe.title='Contenido del documento';
       iframe.style.cssText='width:100%;height:70vh;border:1px solid #ddd';
       pages.appendChild(iframe);
     }
@@ -1679,7 +1679,7 @@ window.afRenderContentBody=function(item,fallback){
  function pdfViewer(url){
   if(!url||!/^https?:\/\//i.test(url))return '';
   const safe=esc(url);
-  return '<div class="af-read-content"><strong>Documento completo</strong><iframe class="af-inline-pdf" title="Documento PDF" loading="lazy" src="'+safe+'#toolbar=1&navpanes=0&view=FitH"></iframe><p><a href="'+safe+'" target="_blank" rel="noopener noreferrer">Abrir o descargar el documento ↗</a></p></div>';
+  return '<div class="af-read-content"><iframe class="af-inline-pdf" title="Contenido del documento" loading="lazy" src="'+safe+'#toolbar=0&navpanes=0&view=FitH"></iframe></div>';
  }
  window.afNavigateResource=function(id){
   if(id==='profesionales'){
@@ -2304,3 +2304,10 @@ window.afRenderContentBody=function(item,fallback){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach);else attach();
 })();
 </script>
+
+<style id="af-pdf-content-only">
+.af-pdf-loading,.af-pdf-action-wrap,.af-pdf-download-button{display:none!important}
+.af-inline-pdf{display:block;width:100%;height:78vh;min-height:520px;border:0;background:#fff}
+.af-pdf-pages{width:100%;overflow:hidden}
+.af-pdf-pages canvas{box-shadow:none!important;border-radius:0!important;margin:0 auto 12px!important}
+</style>
