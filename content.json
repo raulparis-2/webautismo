@@ -102,7 +102,165 @@
       "videoAudience": "families"
     }
   ],
-  "articles": [
+  "articles": [],
+  "guides": [
+    {
+      "id": "guia-4",
+      "title": "Escuela y aprendizaje",
+      "summary": "Preguntas útiles para hablar con el centro y organizar apoyos.",
+      "body": "<p>Compartir qué apoyos funcionan y acordar objetivos concretos puede facilitar la coordinación con el centro educativo.</p>"
+    },
+    {
+      "id": "guia-5",
+      "title": "Autonomía y vida diaria",
+      "summary": "Acompañar habilidades cotidianas respetando los tiempos individuales.",
+      "body": "<p>Ofrece apoyos ajustados, divide las tareas en pasos y deja que la persona participe tanto como desee y pueda.</p>"
+    },
+    {
+      "id": "guides-1793785960193",
+      "title": "Sugerencia de ruta para diagnóstico del autismo",
+      "name": "Sugerencia de ruta para diagnóstico del autismo",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "uploads/image-1793785938132-17067.png",
+      "video": "",
+      "body": "",
+      "bodyFormat": "html",
+      "date": ""
+    },
+    {
+      "id": "guides-1793824110714",
+      "title": "Frustraciones",
+      "name": "Frustraciones",
+      "category": "",
+      "summary": "Como ayudar a nuestros peque / adolescente ante una frustración",
+      "description": "Como ayudar a nuestros peque / adolescente ante una frustración",
+      "url": "",
+      "image": "",
+      "video": "",
+      "body": "Nuestros peque tienen frustraciones por diversas situaciones,olor,color de la ropa o simplemente un ruido pequeño que nosotras no percibimos.ert..,",
+      "bodyFormat": "html",
+      "date": ""
+    },
+    {
+      "id": "guides-1797439175114",
+      "title": "Comunicacion y lenguaje en el autismo",
+      "name": "Comunicacion y lenguaje en el autismo",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797439165/autismo-familiar/site-documents/pdf-1797439165330-omnicacion_y_lengaje_en_el_atismo-pd.pdf",
+      "date": ""
+    },
+    {
+      "id": "guides-1797533388534",
+      "title": "Autismo y los momentos de desregulación",
+      "name": "Autismo y los momentos de desregulación",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797533381/autismo-familiar/site-documents/pdf-1797533381133-tismo_y_momentos_de_desreglacion-pd.pdf",
+      "date": ""
+    },
+    {
+      "id": "guides-1797537816862",
+      "title": "Guía practica sobre rutinas y anticipación en el autismo",
+      "name": "Guía practica sobre rutinas y anticipación en el autismo",
+      "category": "",
+      "summary": "Sugerencia sobre como habilitar rutinas y anticipación en el autismo.",
+      "description": "Sugerencia sobre como habilitar rutinas y anticipación en el autismo.",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797537937/autismo-familiar/site-documents/pdf-1797537936655-ia_rtinas_y_anticipacion-pd.pdf",
+      "date": ""
+    }
+  ],
+  "professionals": [],
+  "resources": [],
+  "activities": [
+    {
+      "id": "activities-1795282464428",
+      "title": "Actividades para hacer en casa para personas con autismo",
+      "name": "Actividades para hacer en casa para personas con autismo",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1795282459/autismo-familiar/site-documents/cyc1cxjs8gzjf6y0fty0.jpg",
+      "date": "",
+      "activityCategory": "indoor",
+      "activitySubcategory": "didactic"
+    },
+    {
+      "id": "activities-1797616468424",
+      "title": "El autismo y las actividades al aire libre",
+      "name": "El autismo y las actividades al aire libre",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797616460/autismo-familiar/site-documents/pdf-1797616460056-actividades_aire_libre_atismo_amiliar-pd.pdf",
+      "date": "",
+      "activityCategory": "outdoor",
+      "activitySubcategory": ""
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faqs-1797275389933",
+      "title": "Preguntas frecuentes",
+      "name": "Preguntas frecuentes",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797275384/autismo-familiar/site-documents/pdf-1797275383316-regntas_recentes_tismo_amiliar-pd.pdf",
+      "date": ""
+    }
+  ],
+  "settings": {
+    "fontFamily": "Nunito"
+  },
+  "infographics": [
     {
       "id": "articles-1792873230483",
       "title": "¿Qué es el autismo?",
@@ -827,162 +985,5 @@
       "date": "",
       "weekly": false
     }
-  ],
-  "guides": [
-    {
-      "id": "guia-4",
-      "title": "Escuela y aprendizaje",
-      "summary": "Preguntas útiles para hablar con el centro y organizar apoyos.",
-      "body": "<p>Compartir qué apoyos funcionan y acordar objetivos concretos puede facilitar la coordinación con el centro educativo.</p>"
-    },
-    {
-      "id": "guia-5",
-      "title": "Autonomía y vida diaria",
-      "summary": "Acompañar habilidades cotidianas respetando los tiempos individuales.",
-      "body": "<p>Ofrece apoyos ajustados, divide las tareas en pasos y deja que la persona participe tanto como desee y pueda.</p>"
-    },
-    {
-      "id": "guides-1793785960193",
-      "title": "Sugerencia de ruta para diagnóstico del autismo",
-      "name": "Sugerencia de ruta para diagnóstico del autismo",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "uploads/image-1793785938132-17067.png",
-      "video": "",
-      "body": "",
-      "bodyFormat": "html",
-      "date": ""
-    },
-    {
-      "id": "guides-1793824110714",
-      "title": "Frustraciones",
-      "name": "Frustraciones",
-      "category": "",
-      "summary": "Como ayudar a nuestros peque / adolescente ante una frustración",
-      "description": "Como ayudar a nuestros peque / adolescente ante una frustración",
-      "url": "",
-      "image": "",
-      "video": "",
-      "body": "Nuestros peque tienen frustraciones por diversas situaciones,olor,color de la ropa o simplemente un ruido pequeño que nosotras no percibimos.ert..,",
-      "bodyFormat": "html",
-      "date": ""
-    },
-    {
-      "id": "guides-1797439175114",
-      "title": "Comunicacion y lenguaje en el autismo",
-      "name": "Comunicacion y lenguaje en el autismo",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797439165/autismo-familiar/site-documents/pdf-1797439165330-omnicacion_y_lengaje_en_el_atismo-pd.pdf",
-      "date": ""
-    },
-    {
-      "id": "guides-1797533388534",
-      "title": "Autismo y los momentos de desregulación",
-      "name": "Autismo y los momentos de desregulación",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797533381/autismo-familiar/site-documents/pdf-1797533381133-tismo_y_momentos_de_desreglacion-pd.pdf",
-      "date": ""
-    },
-    {
-      "id": "guides-1797537816862",
-      "title": "Guía practica sobre rutinas y anticipación en el autismo",
-      "name": "Guía practica sobre rutinas y anticipación en el autismo",
-      "category": "",
-      "summary": "Sugerencia sobre como habilitar rutinas y anticipación en el autismo.",
-      "description": "Sugerencia sobre como habilitar rutinas y anticipación en el autismo.",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797537937/autismo-familiar/site-documents/pdf-1797537936655-ia_rtinas_y_anticipacion-pd.pdf",
-      "date": ""
-    }
-  ],
-  "professionals": [],
-  "resources": [],
-  "activities": [
-    {
-      "id": "activities-1795282464428",
-      "title": "Actividades para hacer en casa para personas con autismo",
-      "name": "Actividades para hacer en casa para personas con autismo",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1795282459/autismo-familiar/site-documents/cyc1cxjs8gzjf6y0fty0.jpg",
-      "date": "",
-      "activityCategory": "indoor",
-      "activitySubcategory": "didactic"
-    },
-    {
-      "id": "activities-1797616468424",
-      "title": "El autismo y las actividades al aire libre",
-      "name": "El autismo y las actividades al aire libre",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797616460/autismo-familiar/site-documents/pdf-1797616460056-actividades_aire_libre_atismo_amiliar-pd.pdf",
-      "date": "",
-      "activityCategory": "outdoor",
-      "activitySubcategory": ""
-    }
-  ],
-  "faqs": [
-    {
-      "id": "faqs-1797275389933",
-      "title": "Preguntas frecuentes",
-      "name": "Preguntas frecuentes",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
-      "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797275384/autismo-familiar/site-documents/pdf-1797275383316-regntas_recentes_tismo_amiliar-pd.pdf",
-      "date": ""
-    }
-  ],
-  "settings": {
-    "fontFamily": "Nunito"
-  }
+  ]
 }
