@@ -589,7 +589,7 @@ html,body{
 
 
 </section>
-<section class="section" id="articulos"><div class="section-title"><div><div class="label">INFORMACIÓN QUE ACOMPAÑA</div><h2>Artículos</h2></div><p>Consulta nuestros artículos y encuentra información útil.</p><a class="label" href="#app-articles" onclick="event.preventDefault();openAppSection('articles')">Ver todos los artículos →</a></div>
+<section class="section" id="articulos"><div class="section-title"><div><div class="label">INFORMACIÓN QUE ACOMPAÑA</div><h2>Artículos</h2></div><p>Consulta nuestros artículos y encuentra información útil.</p></div>
 <div class="af-content-search"><label for="afContentSearch">Buscar artículos</label><input id="afContentSearch" type="search" placeholder="Escribe el título de un artículo…" autocomplete="off" aria-controls="afContentResults"><div id="afContentResults" aria-live="polite"></div></div><div class="article-grid" aria-live="polite"></div><button type="button" class="af-show-more" id="afHomeAllArticles" onclick="openAppSection('articles')">Ver todos los artículos →</button></section>
 
 <section class="section" id="videos"><div class="section-title"><div><div class="label">CONTENIDO AUDIOVISUAL</div><h2>Vídeos</h2></div><p>Consulta los vídeos publicados.</p><a class="label" href="#app-videos" onclick="event.preventDefault();openAppSection('videos')">Ver todos los vídeos →</a></div><div class="af-library-search"><label for="afPublicVideoSearch">Buscar vídeos</label><input id="afPublicVideoSearch" type="search" placeholder="Escribe el título de un vídeo…" aria-label="Buscar vídeos por título"></div><div class="af-video-list" id="afPublicVideoList" aria-live="polite"></div><button type="button" class="af-show-more" id="afHomeAllVideos" onclick="openAppSection('videos')">Ver todos los vídeos →</button></section>
@@ -2182,5 +2182,45 @@ window.afRenderContentBody=function(item,fallback){
 </style>
 <script id="af-resource-navigation-fix">
 // Se conserva window.afNavigateResource del lector completo definido anteriormente.
+</script>
+
+
+
+<style id="af-home-articles-expand-final">
+  #articulos .article-grid > article.af-final-article { display:flex!important; }
+  #articulos:not(.af-articles-expanded):not(.af-article-searching) .article-grid > article.af-final-article:nth-child(n+3) { display:none!important; }
+  #articulos.af-articles-expanded .article-grid > article.af-final-article { display:flex!important; }
+  #articulos #afHomeAllArticles { display:block!important; margin:22px auto 0; }
+  #articulos.af-article-searching #afHomeAllArticles { display:none!important; }
+</style>
+<script id="af-home-articles-expand-final-script">
+(function(){
+  function init(){
+    const section=document.getElementById('articulos');
+    const grid=section&&section.querySelector('.article-grid');
+    const button=document.getElementById('afHomeAllArticles');
+    if(!section||!grid||!button)return;
+    // Un único control de expansión en la sección pública de artículos.
+    section.querySelectorAll('a,button').forEach(el=>{
+      if(el!==button && /ver todos los artículos/i.test(el.textContent||'')) el.remove();
+    });
+    function sync(){
+      const expanded=section.classList.contains('af-articles-expanded');
+      button.textContent=expanded?'Ver menos ↑':'Ver todos los artículos →';
+      button.setAttribute('aria-expanded',String(expanded));
+      button.hidden=grid.querySelectorAll('article.af-final-article').length<=2;
+    }
+    button.onclick=function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      section.classList.toggle('af-articles-expanded');
+      sync();
+    };
+    new MutationObserver(sync).observe(grid,{childList:true});
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
 </script>
 
