@@ -1704,11 +1704,12 @@ window.afRenderContentBody=function(item,fallback){
     const summary=esc(x.summary||x.description||'');
     const image=/^https?:\/\//i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy" style="width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin-bottom:10px">':'';
     const raw=renderBody(x);
-    const hasBody=!!(x.body||x.content||x.pdfUrl);
-    const reader=hasBody?'<details class="af-read-content"><summary style="cursor:pointer;color:#087f96;font-weight:800;padding:9px 0">Leer contenido completo</summary><div style="margin-top:10px">'+raw+'</div></details>':'';
+    const hasBody=!!(x.body||x.content||x.pdfUrl||x.url);
     const pdf=x.pdfUrl?pdfViewer(x.pdfUrl):'';
     const link=x.url&&/^https?:\/\//i.test(x.url)?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace relacionado ↗</a></p>':'';
-    return '<article class="af-content-item">'+image+'<h4>'+title+'</h4>'+(summary?'<p>'+summary+'</p>':'')+reader+pdf+link+'</article>';
+    const inside=(hasBody?'<div class="af-resource-readable">'+raw+'</div>':'')+pdf+link;
+    const reader=hasBody?'<details class="af-read-content"><summary style="cursor:pointer;color:#087f96;font-weight:800;padding:9px 0">Leer contenido completo</summary><div style="margin-top:10px">'+inside+'</div></details>':'';
+    return '<article class="af-content-item">'+image+'<h4>'+title+'</h4>'+(summary?'<p>'+summary+'</p>':'')+reader+'</article>';
    };
    if(key==='activities'){
     target.innerHTML='<div class="af-activity-filter-bar" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 15px"><strong style="margin-right:8px">Filtrar actividades:</strong><button type="button" data-af-filter="all">Todas</button><button type="button" data-af-filter="indoor">Indoor</button><button type="button" data-af-filter="outdoor">Aire libre</button></div><div class="af-indoor-subfilters" style="grid-column:1/-1;display:none;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button type="button" data-af-subfilter="all">Todo indoor</button><button type="button" data-af-subfilter="didactic">Material didáctico</button><button type="button" data-af-subfilter="leisure">Material de ocio</button></div><div class="af-activity-filter-results" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"></div>';
@@ -2224,3 +2225,48 @@ window.afRenderContentBody=function(item,fallback){
 })();
 </script>
 
+
+
+<style id="af-resource-audio-fix">
+.af-content-item details.af-read-content:not([open])>div{display:none!important}
+.af-content-item details.af-read-content[open]>div{display:block!important}
+.af-content-item .af-resource-audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.af-content-item .af-resource-audio button{background:#e8f6f7!important;color:#075d6c!important;border:1px solid #087f96!important;padding:9px 13px!important}
+.af-content-item .af-resource-audio-status{font-size:12px;color:#526d76}
+</style>
+<script id="af-resource-audio">
+(function(){
+ const synth=window.speechSynthesis;let generation=0,paused=false;
+ const voices=()=>synth?synth.getVoices().filter(v=>/^es(?:[-_]|$)/i.test(v.lang)):[];
+ function status(card,msg){const el=card.querySelector('.af-resource-audio-status');if(el)el.textContent=msg}
+ function stop(card){generation++;paused=false;if(synth)synth.cancel();if(card)status(card,'Lectura detenida')}
+ function play(card,text){
+  if(!synth||!window.SpeechSynthesisUtterance){status(card,'Tu navegador no admite lectura por voz. Prueba Chrome.');return}
+  stop(null);const id=generation;text=String(text||'').replace(/\s+/g,' ').trim();
+  if(text.length<10){status(card,'No hay texto suficiente para escuchar.');return}
+  const chunks=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];let i=0;
+  const next=()=>{if(id!==generation||paused)return;if(i>=chunks.length){status(card,'Lectura finalizada');return}
+   const u=new SpeechSynthesisUtterance(chunks[i++].trim());u.lang='es-ES';u.rate=.97;const v=voices().find(x=>/es-es/i.test(x.lang))||voices()[0];if(v){u.voice=v;u.lang=v.lang}
+   u.onend=()=>{if(id===generation)next()};u.onerror=e=>{if(id===generation&&e.error!=='interrupted'&&e.error!=='canceled')status(card,'No se pudo reproducir el audio.')};
+   synth.speak(u);status(card,'Reproduciendo…');
+  };next();
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-af-resource-audio]');if(!b)return;
+  const card=b.closest('.af-content-item'),details=b.closest('details');if(!card||!details)return;
+  if(b.dataset.afResourceAudio==='play'){
+   const pdf=details.querySelector('.af-pdf-document');let text=details.querySelector('.af-resource-readable')?.innerText||'';
+   if(pdf){if(pdf.dataset.readableText)text+=' '+pdf.dataset.readableText;else if(!text.trim()){status(card,'El PDF aún se está procesando o es un escaneo sin texto reconocible.');return}}
+   play(card,(card.querySelector('h4')?.innerText||'')+'. '+text);
+  }else if(b.dataset.afResourceAudio==='pause'){if(!synth)return;if(synth.paused){synth.resume();paused=false;status(card,'Continuando…')}else{synth.pause();paused=true;status(card,'En pausa')}}
+  else if(b.dataset.afResourceAudio==='stop')stop(card);
+ });
+ function addControls(){document.querySelectorAll('.af-content-item details.af-read-content').forEach(d=>{
+  if(d.dataset.audioReady)return;d.dataset.audioReady='1';const c=document.createElement('div');c.className='af-resource-audio';
+  c.innerHTML='<button type="button" data-af-resource-audio="play">▶ Escuchar contenido</button><button type="button" data-af-resource-audio="pause">Ⅱ Pausar / continuar</button><button type="button" data-af-resource-audio="stop">■ Detener</button><span class="af-resource-audio-status" role="status"></span>';
+  d.querySelector(':scope > div')?.prepend(c);
+ })}
+ const observer=new MutationObserver(addControls);observer.observe(document.documentElement,{childList:true,subtree:true});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addControls);else addControls();
+})();
+</script>
