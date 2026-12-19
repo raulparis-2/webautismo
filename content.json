@@ -102,7 +102,26 @@
       "videoAudience": "families"
     }
   ],
-  "articles": [],
+  "articles": [
+    {
+      "id": "articles-1797679348138",
+      "title": "¿Qué es el autismo?",
+      "name": "¿Qué es el autismo?",
+      "category": "",
+      "summary": "Es un trastorno del neurodesarrollo",
+      "description": "Es un trastorno del neurodesarrollo",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797679342/autismo-familiar/site-documents/pdf-1797679342674-primer_articlo_qe_es_el_atismo_atismo_amiliar.pdf",
+      "date": "",
+      "weekly": false
+    }
+  ],
   "guides": [
     {
       "id": "guia-4",
