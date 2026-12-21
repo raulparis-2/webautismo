@@ -2405,3 +2405,46 @@ window.afRenderContentBody=function(item,fallback){
 .af-pdf-pages{width:100%;overflow:hidden}
 .af-pdf-pages canvas{box-shadow:none!important;border-radius:0!important;margin:0 auto 12px!important}
 </style>
+
+<style id="af-home-infographics-expand-fix">
+#afPublicInfographics{align-items:stretch!important}
+#afPublicInfographics .af-final-infographic{display:flex!important;flex-direction:column!important;min-height:250px!important;height:auto!important;background:#fff!important;color:#315865!important;overflow:hidden!important;border:1px solid #d8e5e8!important;border-radius:14px!important;cursor:pointer}
+#afPublicInfographics .af-final-infographic .tag{display:inline-block!important;align-self:flex-start!important;margin:12px 13px 4px!important}
+#afPublicInfographics .af-final-infographic h3{display:block!important;visibility:visible!important;opacity:1!important;color:#16485c!important;font-size:16px!important;line-height:1.35!important;margin:5px 13px!important;font-weight:800!important}
+#afPublicInfographics .af-final-infographic p{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important;color:#607783!important;font-size:13px!important;line-height:1.5!important;max-height:4.5em!important;margin:5px 13px 8px!important}
+#afPublicInfographics .af-final-infographic small{display:inline-flex!important;align-self:flex-start!important;color:#fff!important;background:#75519b!important;border-radius:8px!important;padding:8px 11px!important;margin:auto 13px 13px!important;font-size:12px!important;font-weight:800!important}
+#afPublicInfographics:not(.af-infographics-expanded)>article.af-final-infographic:nth-child(n+3){display:none!important}
+#afPublicInfographics.af-infographics-expanded>article.af-final-infographic{display:flex!important}
+#afHomeAllInfographics{display:block;margin:22px auto 0;padding:12px 25px;border:1px solid #75519b;border-radius:10px;background:#f3edf8;color:#65438a;font:inherit;font-weight:800;cursor:pointer}
+#afHomeAllInfographics[hidden]{display:none!important}
+</style>
+<script id="af-home-infographics-expand-fix">
+(async function(){
+ const grid=document.getElementById('afPublicInfographics');
+ if(!grid)return;
+ const wrap=grid.closest('.af-public-infographics')||grid.parentElement;
+ let button=document.getElementById('afHomeAllInfographics');
+ if(!button){button=document.createElement('button');button.type='button';button.id='afHomeAllInfographics';button.className='af-show-more';grid.insertAdjacentElement('afterend',button);}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const safe=s=>{try{const u=new URL(String(s||''),location.href);return /^https?:$/.test(u.protocol)?u.href:''}catch(e){return ''}};
+ let items=[];
+ try{const response=await fetch('content.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('No se pudo cargar');const data=await response.json();items=Array.isArray(data.infographics)?data.infographics.filter(x=>x&&!x.isDemo):[];}
+ catch(e){console.error('No se pudieron cargar las infografías de portada',e);return;}
+ const open=item=>{
+  const modal=document.getElementById('articleModal'),title=document.getElementById('articleTitle'),content=document.getElementById('articleContent');
+  if(!modal||!title||!content){console.error('No se encuentra el visor de contenidos');return;}
+  title.textContent=item.title||item.name||'Infografía';
+  let html='';
+  try{html=typeof window.afRenderContentBody==='function'?window.afRenderContentBody(item,'<p>'+esc(item.summary||item.description||'')+'</p>'):(item.body||item.summary||item.description||'');}catch(e){console.error(e)}
+  const image=safe(item.image);
+  content.innerHTML=(image?'<img src="'+esc(image)+'" alt="" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;margin:0 auto 18px">':'')+(html||'<p>Esta infografía no tiene contenido disponible.</p>');
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+  modal.classList.add('on');modal.style.setProperty('display','flex','important');modal.style.setProperty('z-index','2147483000','important');document.body.style.overflow='hidden';
+ };
+ grid.innerHTML=items.map((item,i)=>'<article class="article af-final-infographic" role="button" tabindex="0" data-af-home-infographic="'+i+'"><span class="tag tpurple">Infografía</span><h3>'+esc(item.title||item.name||'Infografía')+'</h3><p>'+esc(item.summary||item.description||'Material visual de consulta.')+'</p><small>Ver infografía →</small></article>').join('')||'<p class="af-article-empty">Todavía no hay infografías publicadas.</p>';
+ grid.querySelectorAll('[data-af-home-infographic]').forEach(card=>{const show=()=>open(items[Number(card.dataset.afHomeInfographic)]);card.addEventListener('click',show);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}})});
+ const sync=()=>{const expanded=grid.classList.contains('af-infographics-expanded');button.textContent=expanded?'Ver menos ↑':'Ver todas las infografías →';button.setAttribute('aria-expanded',String(expanded));button.hidden=items.length<=2;};
+ button.onclick=e=>{e.preventDefault();grid.classList.toggle('af-infographics-expanded');sync();};
+ sync();
+})();
+</script>
