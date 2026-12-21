@@ -2217,7 +2217,7 @@ window.afRenderContentBody=function(item,fallback){
 #afPublicArticles{align-items:stretch!important}
 </style>
 <style id="af-home-article-limit">
-#afPublicArticles:not(.af-article-searching) > article:nth-child(n+3){display:none!important}
+#articulos:not(.af-article-searching) #afPublicArticles > article:nth-child(n+3){display:none!important}
 #articulos #afHomeAllArticles{display:block!important}
 </style>
 <script id="af-home-article-limit-script">
@@ -2231,7 +2231,7 @@ window.afRenderContentBody=function(item,fallback){
 })();
 </script>
 <style id="af-live-home-search-style">
-#afPublicArticles.af-article-searching > article.article.af-final-article[hidden],
+#articulos.af-article-searching #afPublicArticles > article.article.af-final-article[hidden],
 #afPublicArticles.af-article-searching > article.article.af-final-article.af-live-nomatch,
 #afPublicArticles.af-article-searching > article[hidden],
 #afPublicArticles.af-article-searching > article.af-live-nomatch{display:none!important}
@@ -2283,8 +2283,8 @@ window.afRenderContentBody=function(item,fallback){
 
 <style id="af-home-articles-expand-final">
   #articulos .article-grid > article.af-final-article { display:flex!important; }
-  #articulos:not(.af-articles-expanded):not(.af-article-searching) .article-grid > article.af-final-article:nth-child(n+3) { display:none!important; }
-  #articulos.af-articles-expanded .article-grid > article.af-final-article { display:flex!important; }
+  #articulos:not(.af-articles-expanded):not(.af-article-searching) #afPublicArticles > article.af-final-article:nth-child(n+3) { display:none!important; }
+  #articulos.af-articles-expanded #afPublicArticles > article.af-final-article { display:flex!important; }
   #articulos #afHomeAllArticles { display:block!important; margin:22px auto 0; }
   #articulos.af-article-searching #afHomeAllArticles { display:none!important; }
 </style>
@@ -2292,7 +2292,7 @@ window.afRenderContentBody=function(item,fallback){
 (function(){
   function init(){
     const section=document.getElementById('articulos');
-    const grid=section&&section.querySelector('.article-grid');
+    const grid=document.getElementById('afPublicArticles');
     const button=document.getElementById('afHomeAllArticles');
     if(!section||!grid||!button)return;
     // Un único control de expansión en la sección pública de artículos.
