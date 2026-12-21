@@ -1663,7 +1663,7 @@ window.afRenderContentBody=function(item,fallback){
   const section=document.getElementById('articulos'),button=document.getElementById('afHomeAllArticles');
   if(!section||!button)return;
   button.onclick=function(){
-   const expanded=section.classList.toggle('af-articles-expanded');
+   const expanded=grid.classList.toggle('af-articles-expanded');
    button.textContent=expanded?'Ver menos ↑':'Ver todos los artículos →';
    button.setAttribute('aria-expanded',String(expanded));
    if(!expanded)section.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1736,12 +1736,11 @@ window.afRenderContentBody=function(item,fallback){
 
 
 <style id="af-final-functional-fixes">
-/* Mostrar realmente todos los artículos al expandir; la regla de límite inicial deja de ocultarlos. */
-#articulos.af-articles-expanded:not(.af-article-searching) .article-grid>article,
-#articulos.af-articles-expanded .article-grid>article:nth-child(n+3){display:flex!important;visibility:visible!important;opacity:1!important}
-#articulos:not(.af-articles-expanded):not(.af-article-searching) .article-grid>article:nth-child(n+3){display:none!important}
-#articulos #afHomeAllArticles{display:block!important}
-#articulos.af-articles-expanded #afHomeAllArticles{margin-top:22px}
+/* La expansión de artículos solo afecta a su propia cuadrícula. */
+#afPublicArticles:not(.af-article-searching):not(.af-articles-expanded)>article.af-final-article:nth-child(n+3){display:none!important}
+#afPublicArticles.af-articles-expanded>article.af-final-article{display:flex!important;visibility:visible!important;opacity:1!important}
+#afHomeAllArticles{display:block!important}
+#afHomeAllArticles{margin-top:22px}
 /* Lectura completa: no truncar el texto desplegado ni los documentos. */
 .af-content-items.af-resource-open{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
 .af-content-item p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important}
@@ -2282,9 +2281,9 @@ window.afRenderContentBody=function(item,fallback){
 
 
 <style id="af-home-articles-expand-final">
-  #articulos .article-grid > article.af-final-article { display:flex!important; }
-  #articulos:not(.af-articles-expanded):not(.af-article-searching) #afPublicArticles > article.af-final-article:nth-child(n+3) { display:none!important; }
-  #articulos.af-articles-expanded #afPublicArticles > article.af-final-article { display:flex!important; }
+  #afPublicArticles > article.af-final-article { display:flex!important; }
+  #afPublicArticles:not(.af-articles-expanded):not(.af-article-searching) > article.af-final-article:nth-child(n+3) { display:none!important; }
+  #afPublicArticles.af-articles-expanded > article.af-final-article { display:flex!important; }
   #articulos #afHomeAllArticles { display:block!important; margin:22px auto 0; }
   #articulos.af-article-searching #afHomeAllArticles { display:none!important; }
 </style>
@@ -2300,7 +2299,7 @@ window.afRenderContentBody=function(item,fallback){
       if(el!==button && /ver todos los artículos/i.test(el.textContent||'')) el.remove();
     });
     function sync(){
-      const expanded=section.classList.contains('af-articles-expanded');
+      const expanded=grid.classList.contains('af-articles-expanded');
       button.textContent=expanded?'Ver menos ↑':'Ver todos los artículos →';
       button.setAttribute('aria-expanded',String(expanded));
       button.hidden=grid.querySelectorAll('article.af-final-article').length<=2;
