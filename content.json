@@ -162,8 +162,8 @@
       "title": "El agotamiento autista",
       "name": "El agotamiento autista",
       "category": "",
-      "summary": "",
-      "description": "",
+      "summary": "El cansancio por fingir quien no se es.",
+      "description": "El cansancio por fingir quien no se es.",
       "url": "",
       "image": "",
       "video": "",
@@ -171,9 +171,9 @@
       "videoLink": "",
       "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
       "bodyFormat": "html",
-      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797876068/autismo-familiar/site-documents/pdf-1797876067817-agotamiento_atista_atismo_amiliar-pd.pdf",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797876524/autismo-familiar/site-documents/pdf-1797876523103-agotamiento_atista_atismo_amiliar-pd.pdf",
       "date": "",
-      "weekly": false
+      "weekly": true
     }
   ],
   "guides": [
