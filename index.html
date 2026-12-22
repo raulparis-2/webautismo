@@ -1858,6 +1858,95 @@ window.afRenderContentBody=function(item,fallback){
 .af-public-date-empty{grid-column:1/-1;padding:24px;text-align:center;color:#71888f;background:#f7fbfb;border:1px dashed #cfe5e8;border-radius:12px}
 </style>
 
+
+<style id="af-unified-public-content-cards">
+/* Artículos e infografías: tarjetas con dimensiones y distribución iguales */
+#afPublicArticles .af-final-article,
+#afPublicInfographics .af-final-article {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-self:stretch!important;
+  height:270px!important;
+  min-height:270px!important;
+  max-height:270px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid #d8e5e8!important;
+  border-radius:14px!important;
+  background:#fff!important;
+}
+#afPublicArticles .af-final-article .af-card-image {
+  display:block!important;
+  flex:0 0 105px!important;
+  width:100%!important;
+  height:105px!important;
+  min-height:105px!important;
+  object-fit:cover!important;
+  margin:0 0 4px!important;
+}
+#afPublicArticles .af-final-article .tag,
+#afPublicInfographics .af-final-article .tag {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:flex-start!important;
+  box-sizing:border-box!important;
+  min-height:20px!important;
+  line-height:1.35!important;
+  padding:4px 8px!important;
+  margin:12px 13px 4px!important;
+  overflow:visible!important;
+  vertical-align:middle!important;
+  white-space:nowrap!important;
+}
+#afPublicArticles .af-final-article h3,
+#afPublicInfographics .af-final-article h3 {
+  display:block!important;
+  margin:5px 13px!important;
+  color:#16485c!important;
+  font-size:16px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+}
+#afPublicArticles .af-final-article p,
+#afPublicInfographics .af-final-article p {
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+  line-clamp:3!important;
+  overflow:hidden!important;
+  max-height:4.5em!important;
+  margin:5px 13px 8px!important;
+  color:#607783!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+#afPublicArticles .af-final-article small,
+#afPublicInfographics .af-final-article small {
+  display:inline-flex!important;
+  align-self:flex-start!important;
+  margin:auto 13px 13px!important;
+  padding:8px 11px!important;
+  border-radius:8px!important;
+  color:#fff!important;
+  background:#164f61!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+}
+#afPublicInfographics .af-final-article small {background:#75519b!important}
+#afPublicArticles,#afPublicInfographics {align-items:stretch!important}
+@media(max-width:600px){
+  #afPublicArticles .af-final-article,
+  #afPublicInfographics .af-final-article {
+    height:270px!important;
+    min-height:270px!important;
+    max-height:270px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 <style id="article-photo-fix">
