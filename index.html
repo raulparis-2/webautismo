@@ -2525,7 +2525,8 @@ window.afRenderContentBody=function(item,fallback){
    const visible=filtering||expanded?filtered:filtered.slice(0,2);
    count.textContent=filtered.length+' '+(kind==='Artículo'?'artículos':'infografías');
    grid.classList.toggle('af-articles-expanded',expanded||filtering);
-   grid.classList.toggle('af-article-searching',filtering||expanded);\n   if(section)section.classList.toggle('af-article-searching',filtering||expanded);
+   grid.classList.toggle('af-article-searching',filtering||expanded);
+   if(section)section.classList.toggle('af-article-searching',filtering||expanded);
    grid.innerHTML=visible.length?visible.map(({item,index,date})=>'<article class="article af-final-article" role="button" tabindex="0" data-af-public-index="'+index+'">'+(item.image&&/^https?:\/\//i.test(item.image)?'<img class="af-card-image" src="'+esc(item.image)+'" alt="" loading="lazy">':'')+'<span class="tag '+(kind==='Artículo'?'tblue':'tpurple')+'">'+kind+'</span><h3>'+esc(item.title||item.name||kind)+'</h3><p>'+esc(item.summary||item.description||'')+'</p><small>'+dateText(date)+' · '+(kind==='Artículo'?'Ver artículo →':'Ver infografía →')+'</small></article>').join(''):'<p class="af-public-date-empty">No hay '+(kind==='Artículo'?'artículos':'infografías')+' que coincidan con los filtros.</p>';
    grid.querySelectorAll('[data-af-public-index]').forEach(card=>{
     const item=items[Number(card.dataset.afPublicIndex)];
