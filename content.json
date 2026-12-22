@@ -192,24 +192,6 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797955052/autismo-familiar/site-documents/pdf-1797955051757-erapia_con_perros_tismo_amiliar-pd.pdf",
       "date": "",
       "weekly": false
-    },
-    {
-      "id": "articles-1797957468665",
-      "title": "ew",
-      "name": "ew",
-      "category": "",
-      "summary": "ED",
-      "description": "ED",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "",
-      "bodyFormat": "html",
-      "pdfUrl": "",
-      "date": "2026-12-22",
-      "weekly": false
     }
   ],
   "guides": [
@@ -448,7 +430,9 @@
       "bodyFormat": "html",
       "pdfUrl": "uploads/pdf-1794595159910-atismo-de--a--anos-pd.pdf",
       "date": "",
-      "weekly": false
+      "weekly": false,
+      "videoFile": "",
+      "videoLink": ""
     },
     {
       "id": "articles-1794764041429",
@@ -1144,23 +1128,6 @@
       "bodyFormat": "html",
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797954466/autismo-familiar/site-documents/pdf-1797954465100-tismo_amiliar_erapia_con_perros-pd.pdf",
       "date": ""
-    },
-    {
-      "id": "infographics-1797957546188",
-      "title": "HBN",
-      "name": "HBN",
-      "category": "",
-      "summary": "",
-      "description": "",
-      "url": "",
-      "image": "",
-      "video": "",
-      "videoFile": "",
-      "videoLink": "",
-      "body": "",
-      "bodyFormat": "html",
-      "pdfUrl": "",
-      "date": "2026-12-22"
     }
   ]
 }
