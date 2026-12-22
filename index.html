@@ -1860,45 +1860,66 @@ window.afRenderContentBody=function(item,fallback){
 <script id="af-public-date-organization">
 (async function(){
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const normalizeDate=v=>{const m=String(v||'').match(/^(\\d{4})-(\\d{2})-(\\d{2})/);return m?m[1]+'-'+m[2]+'-'+m[3]:''};
- const dateText=v=>{const d=normalizeDate(v);if(!d)return 'Fecha no indicada';const [y,m,day]=d.split('-');return day+'/'+m+'/'+y};
- const monthNames=['Todos los meses','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
- const addTools=(grid,kind)=>{
-  const box=document.createElement('div');box.className='af-public-date-tools';
-  box.innerHTML='<label>Año<select data-af-year><option value="all">Todos los años</option></select></label><label>Mes<select data-af-month>'+monthNames.map((x,i)=>'<option value="'+(i?String(i).padStart(2,'0'):'all')+'">'+x+'</option>').join('')+'</select></label><span class="af-date-count" aria-live="polite"></span>';
-  grid.before(box);return box;
+ const normalizeDate=v=>{const m=String(v||'').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[1]+'-'+m[2]+'-'+m[3]:''};
+ const dateText=v=>{if(!v)return 'Fecha no indicada';const [y,m,d]=v.split('-');return d+'/'+m+'/'+y};
+ const months=['Todos los meses','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+ const openItem=item=>{
+  const modal=document.getElementById('articleModal'),title=document.getElementById('articleTitle'),content=document.getElementById('articleContent');
+  if(!modal||!title||!content)return;
+  title.textContent=item.title||item.name||'Artículo';
+  const fallback='<p>'+esc(item.summary||item.description||'')+'</p>';
+  content.innerHTML=(item.image&&/^https?:\/\//i.test(item.image)?'<img src="'+esc(item.image)+'" alt="" style="display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:12px;margin:0 auto 18px">':'')+(window.afRenderContentBody?window.afRenderContentBody(item,fallback):(item.body||item.content||fallback));
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+  modal.classList.add('on');modal.style.setProperty('display','flex','important');modal.style.setProperty('z-index','2147483000','important');
+  document.body.style.overflow='hidden';
  };
- const render=async()=>{
-  const response=await fetch('content.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)return;
+ function setup(grid,items,kind){
+  if(!grid)return;
+  const section=grid.closest('section')||document.getElementById('articulos');
+  const tools=document.createElement('div');tools.className='af-public-date-tools';
+  tools.innerHTML='<label>Buscar '+(kind==='Artículo'?'artículos':'infografías')+'<input type="search" data-af-query placeholder="Buscar por título…" autocomplete="off"></label><label>Año<select data-af-year><option value="all">Todos los años</option></select></label><label>Mes<select data-af-month>'+months.map((m,i)=>'<option value="'+(i?String(i).padStart(2,'0'):'all')+'">'+m+'</option>').join('')+'</select></label><span data-af-count aria-live="polite"></span>';
+  grid.before(tools);
+  const query=tools.querySelector('[data-af-query]'),year=tools.querySelector('[data-af-year]'),month=tools.querySelector('[data-af-month]'),count=tools.querySelector('[data-af-count]');
+  const years=[...new Set(items.map(x=>normalizeDate(x.date).slice(0,4)).filter(Boolean))].sort().reverse();
+  year.innerHTML='<option value="all">Todos los años</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+  const button=kind==='Artículo'?document.getElementById('afHomeAllArticles'):null;
+  let expanded=false;
+  function draw(){
+   const q=query.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+   const filtered=items.map((item,index)=>({item,index,date:normalizeDate(item.date)}))
+    .filter(x=>(!q||String(x.item.title||x.item.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q))
+      &&(year.value==='all'||x.date.startsWith(year.value))
+      &&(month.value==='all'||x.date.slice(5,7)===month.value))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+   const filtering=!!q||year.value!=='all'||month.value!=='all';
+   const visible=filtering||expanded?filtered:filtered.slice(0,2);
+   count.textContent=filtered.length+' '+(kind==='Artículo'?'artículos':'infografías');
+   grid.classList.toggle('af-articles-expanded',expanded||filtering);
+   grid.classList.toggle('af-article-searching',filtering);
+   grid.innerHTML=visible.length?visible.map(({item,index,date})=>'<article class="article af-final-article" role="button" tabindex="0" data-af-public-index="'+index+'">'+(item.image&&/^https?:\/\//i.test(item.image)?'<img class="af-card-image" src="'+esc(item.image)+'" alt="" loading="lazy">':'')+'<span class="tag '+(kind==='Artículo'?'tblue':'tpurple')+'">'+kind+'</span><h3>'+esc(item.title||item.name||kind)+'</h3><p>'+esc(item.summary||item.description||'')+'</p><small>'+dateText(date)+' · '+(kind==='Artículo'?'Ver artículo →':'Ver infografía →')+'</small></article>').join(''):'<p class="af-public-date-empty">No hay '+(kind==='Artículo'?'artículos':'infografías')+' que coincidan con los filtros.</p>';
+   grid.querySelectorAll('[data-af-public-index]').forEach(card=>{
+    const item=items[Number(card.dataset.afPublicIndex)];
+    card.onclick=()=>openItem(item);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(item)}};
+   });
+   if(button){
+    button.hidden=filtered.length<=2;
+    button.textContent=expanded?'Ver menos ↑':'Ver todos los artículos →';
+    button.setAttribute('aria-expanded',String(expanded));
+    button.style.display=filtering||filtered.length<=2?'none':'block';
+   }
+  }
+  query.addEventListener('input',draw);year.addEventListener('change',draw);month.addEventListener('change',draw);
+  if(button)button.onclick=e=>{e.preventDefault();expanded=!expanded;draw();if(!expanded)section.scrollIntoView({behavior:'smooth',block:'start'});};
+  draw();
+ }
+ try{
+  const response=await fetch('content.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('No se pudo cargar content.json');
   const data=await response.json();
-  const setup=(grid,items,kind)=>{
-   if(!grid)return;
-   const box=addTools(grid,kind),year=box.querySelector('[data-af-year]'),month=box.querySelector('[data-af-month]'),count=box.querySelector('.af-date-count');
-   const years=[...new Set(items.map(x=>normalizeDate(x.date).slice(0,4)).filter(Boolean))].sort().reverse();
-   year.innerHTML='<option value="all">Todos los años</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
-   const draw=()=>{
-    const selectedYear=year.value,selectedMonth=month.value;
-    const filtered=items.map((item,index)=>({item,index,date:normalizeDate(item.date)}))
-     .filter(x=>(selectedYear==='all'||x.date.startsWith(selectedYear))&&(selectedMonth==='all'||x.date.slice(5,7)===selectedMonth))
-     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-    count.textContent=filtered.length+' '+(kind==='Artículo'?'artículos':'infografías');
-    if(kind==='Artículo'){
-     grid.innerHTML=filtered.length?filtered.map(({item,index,date})=>'<article class="article af-final-article" data-af-public-index="'+index+'"><span class="tag tblue">Artículo</span><h3>'+esc(item.title||item.name||'Artículo')+'</h3><p>'+esc(item.summary||item.description||'')+'</p><small>'+dateText(date)+' · Ver artículo →</small></article>').join(''):'<p class="af-public-date-empty">No hay artículos publicados en este periodo.</p>';
-     grid.querySelectorAll('[data-af-public-index]').forEach(card=>{const item=items[Number(card.dataset.afPublicIndex)];card.onclick=()=>{const modal=document.getElementById('articleModal'),title=document.getElementById('articleTitle'),content=document.getElementById('articleContent');if(!modal||!title||!content)return;title.textContent=item.title||item.name||'Artículo';content.innerHTML=window.afRenderContentBody(item,'<p>'+esc(item.summary||item.description||'')+'</p>');modal.classList.add('on');modal.style.display='flex';document.body.style.overflow='hidden';};});
-    }else{
-     grid.innerHTML=filtered.length?filtered.map(({item,index,date})=>'<article class="article af-final-infographic" role="button" tabindex="0" data-af-public-index="'+index+'"><span class="tag tpurple">Infografía</span><h3>'+esc(item.title||item.name||'Infografía')+'</h3><p>'+esc(item.summary||item.description||'Material visual de consulta.')+'</p><small>'+dateText(date)+' · Ver infografía →</small></article>').join(''):'<p class="af-public-date-empty">No hay infografías publicadas en este periodo.</p>';
-     grid.querySelectorAll('[data-af-public-index]').forEach(card=>{const item=items[Number(card.dataset.afPublicIndex)];const open=()=>{const modal=document.getElementById('articleModal'),title=document.getElementById('articleTitle'),content=document.getElementById('articleContent');if(!modal||!title||!content)return;title.textContent=item.title||item.name||'Infografía';const image=item.image?'<img src="'+esc(item.image)+'" alt="" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;margin:0 auto 18px">':'';content.innerHTML=image+(window.afRenderContentBody?window.afRenderContentBody(item,'<p>'+esc(item.summary||item.description||'')+'</p>'):(item.body||''));modal.classList.add('on');modal.style.display='flex';document.body.style.overflow='hidden';};card.onclick=open;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
-    }
-    const expanded=grid.classList.contains(kind==='Artículo'?'af-articles-expanded':'af-infographics-expanded');
-    if(selectedYear!=='all'||selectedMonth!=='all'||expanded)grid.querySelectorAll('article').forEach(card=>card.style.display='flex');
-    else grid.querySelectorAll('article').forEach((card,i)=>card.style.display=i<2?'flex':'none');
-   };
-   year.addEventListener('change',draw);month.addEventListener('change',draw);draw();
-  };
   setup(document.getElementById('afPublicArticles'),(data.articles||[]).filter(x=>x&&!x.isDemo),'Artículo');
   setup(document.getElementById('afPublicInfographics'),(data.infographics||[]).filter(x=>x&&!x.isDemo),'Infografía');
- };
- try{await render()}catch(e){console.error('No se pudo organizar el contenido público por fecha',e)}
+ }catch(e){console.error('No se pudo organizar el contenido público por fecha',e)}
 })();
 </script>
 </body>
@@ -2507,4 +2528,15 @@ window.afRenderContentBody=function(item,fallback){
     margin-bottom: 30px !important;
   }
 }
+</style>
+
+<style id="af-public-date-tools-fix">
+.af-public-date-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:14px;background:#f4fafb;border:1px solid #dcebed;border-radius:12px}
+.af-public-date-tools label{display:flex;flex-direction:column;gap:5px;color:#315865;font-size:12px;font-weight:800;min-width:145px}
+.af-public-date-tools input,.af-public-date-tools select{height:39px;min-width:145px;padding:0 10px;border:1px solid #cfe1e5;border-radius:8px;background:#fff;color:#315865;font:inherit}
+.af-public-date-tools [data-af-count]{font-size:12px;color:#718b93;margin:0 0 10px auto}
+#afPublicArticles .af-final-article,#afPublicInfographics .af-final-article{cursor:pointer;display:flex;flex-direction:column}
+#afPublicArticles .af-final-article small,#afPublicInfographics .af-final-article small{margin-top:auto}
+#afHomeAllArticles[hidden]{display:none!important}
+@media(max-width:600px){.af-public-date-tools{display:grid;grid-template-columns:1fr 1fr}.af-public-date-tools label:first-child{grid-column:1/-1}.af-public-date-tools label,.af-public-date-tools input,.af-public-date-tools select{min-width:0;width:100%}.af-public-date-tools [data-af-count]{margin:0;align-self:center}}
 </style>
