@@ -1947,6 +1947,26 @@ window.afRenderContentBody=function(item,fallback){
 }
 </style>
 
+
+<style id="af-article-no-cover-gap-fix">
+/* Si el artículo no tiene imagen de portada, eliminar cualquier bloque reservado para la foto */
+#afPublicArticles .af-final-article:not(:has(img.af-card-image)) .pic,
+#afPublicArticles .af-final-article:not(:has(img.af-card-image)) .af-card-image,
+#afPublicArticles .af-final-article:not(:has(img.af-card-image))::before {
+  display:none!important;
+  content:none!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  flex:0 0 0!important;
+  margin:0!important;
+  padding:0!important;
+}
+#afPublicArticles .af-final-article:not(:has(img.af-card-image)) .tag {
+  margin-top:12px!important;
+}
+</style>
+
 </body>
 </html>
 <style id="article-photo-fix">
