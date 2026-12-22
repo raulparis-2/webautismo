@@ -480,6 +480,45 @@ html,body{
 }
 </style>
 
+
+<style id="af-home-cards-single-row">
+/* Accesos de portada: cinco tarjetas en una sola fila y con colores únicos */
+.cards{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:11px!important;
+  align-items:stretch;
+}
+.cards .card{min-width:0}
+.cards .card:nth-child(1){background:#dff4f8!important}
+.cards .card:nth-child(2){background:#e4f6df!important}
+.cards .card:nth-child(3){background:#fff1c9!important}
+.cards .card:nth-child(4){background:#eee2f8!important}
+.cards .card:nth-child(5){background:#ffe5df!important}
+.cards .card:nth-child(1) span{background:#159eb1!important;color:#fff!important}
+.cards .card:nth-child(2) span{background:#5b9e4b!important;color:#fff!important}
+.cards .card:nth-child(3) span{background:#c49500!important;color:#fff!important}
+.cards .card:nth-child(4) span{background:#8051a9!important;color:#fff!important}
+.cards .card:nth-child(5) span{background:#d66b55!important;color:#fff!important}
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(5,minmax(0,1fr))!important;margin-left:16px!important;margin-right:16px!important}
+}
+@media(max-width:600px){
+  .cards{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(148px,1fr))!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    margin:10px 13px 42px!important;
+    padding-bottom:8px;
+    gap:9px!important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .cards .card{min-height:174px!important;scroll-snap-align:start}
+}
+</style>
+
 </head>
 <body>
 <header class="header wrap">
