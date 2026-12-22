@@ -1144,6 +1144,23 @@
       "bodyFormat": "html",
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797954466/autismo-familiar/site-documents/pdf-1797954465100-tismo_amiliar_erapia_con_perros-pd.pdf",
       "date": ""
+    },
+    {
+      "id": "infographics-1797957546188",
+      "title": "HBN",
+      "name": "HBN",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "",
+      "bodyFormat": "html",
+      "pdfUrl": "",
+      "date": "2026-12-22"
     }
   ]
 }
