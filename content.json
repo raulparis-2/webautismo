@@ -401,8 +401,10 @@
       "body": "<p>Consulta el documento PDF completo, con su texto e imágenes, al abrir este artículo.</p>",
       "bodyFormat": "html",
       "pdfUrl": "uploads/pdf-1794414776079-rta_diagnostico_atismo--pd.pdf",
-      "date": "",
-      "weekly": false
+      "date": "2026-12-01",
+      "weekly": false,
+      "videoFile": "",
+      "videoLink": ""
     },
     {
       "id": "articles-1794424058828",
