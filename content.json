@@ -381,8 +381,12 @@
       "image": "",
       "video": "",
       "body": "",
-      "date": "",
-      "weekly": false
+      "date": "2026-12-01",
+      "weekly": false,
+      "videoFile": "",
+      "videoLink": "",
+      "bodyFormat": "html",
+      "pdfUrl": ""
     },
     {
       "id": "articles-1794392227431",
