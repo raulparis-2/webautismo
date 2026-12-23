@@ -509,8 +509,10 @@
       "body": "<p>Consulta el documento PDF completo, con su texto e imágenes, al abrir este artículo.</p>",
       "bodyFormat": "html",
       "pdfUrl": "uploads/pdf-1794764675264-tismo_de__a__anos-pd.pdf",
-      "date": "",
-      "weekly": false
+      "date": "2026-12-01",
+      "weekly": false,
+      "videoFile": "",
+      "videoLink": ""
     },
     {
       "id": "articles-1794940685571",
