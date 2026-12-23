@@ -419,8 +419,10 @@
       "body": "<p>Consulta el documento PDF completo, con su texto e imágenes, al abrir este artículo.</p>",
       "bodyFormat": "html",
       "pdfUrl": "uploads/pdf-1794424039896-crisis_y_berrinches_en_el_atismo-pd.pdf",
-      "date": "",
-      "weekly": false
+      "date": "2026-12-01",
+      "weekly": false,
+      "videoFile": "",
+      "videoLink": ""
     },
     {
       "id": "articles-1794510321168",
