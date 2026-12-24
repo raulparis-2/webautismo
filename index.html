@@ -1747,11 +1747,14 @@ window.afRenderContentBody=function(item,fallback){
     const image=/^https?:\/\//i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy" style="width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin-bottom:10px">':'';
     const raw=renderBody(x);
     const hasBody=!!(x.body||x.content||x.pdfUrl||x.url);
-    const pdf=x.pdfUrl?pdfViewer(x.pdfUrl):'';
+    // afRenderContentBody ya muestra el PDF o la imagen; no añadir otro visor duplicado.
+    const pdf=x.pdfUrl&&!window.afRenderContentBody?pdfViewer(x.pdfUrl):'';
+    const date=x.date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)?x.date.split('-').reverse().join('/'):(x.date||'');
+    const dateLabel=date?'<small class="af-resource-date" style="display:block;color:#71838a;font-size:12px;margin:3px 0 8px">Publicado el '+esc(date)+'</small>':'';
     const link=x.url&&/^https?:\/\//i.test(x.url)?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace relacionado ↗</a></p>':'';
     const inside=(hasBody?'<div class="af-resource-readable">'+raw+'</div>':'')+pdf+link;
     const reader=hasBody?'<details class="af-read-content"><summary style="cursor:pointer;color:#087f96;font-weight:800;padding:9px 0">Leer contenido completo</summary><div style="margin-top:10px">'+inside+'</div></details>':'';
-    return '<article class="af-content-item">'+image+'<h4>'+title+'</h4>'+(summary?'<p>'+summary+'</p>':'')+reader+'</article>';
+    return '<article class="af-content-item">'+image+'<h4>'+title+'</h4>'+dateLabel+(summary?'<p>'+summary+'</p>':'')+reader+'</article>';
    };
    if(key==='activities'){
     target.innerHTML='<div class="af-activity-filter-bar" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 15px"><strong style="margin-right:8px">Filtrar actividades:</strong><button type="button" data-af-filter="all">Todas</button><button type="button" data-af-filter="indoor">Indoor</button><button type="button" data-af-filter="outdoor">Aire libre</button></div><div class="af-indoor-subfilters" style="grid-column:1/-1;display:none;gap:9px;flex-wrap:wrap;margin-bottom:12px"><button type="button" data-af-subfilter="all">Todo indoor</button><button type="button" data-af-subfilter="didactic">Material didáctico</button><button type="button" data-af-subfilter="leisure">Material de ocio</button></div><div class="af-activity-filter-results" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"></div>';
