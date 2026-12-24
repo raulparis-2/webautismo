@@ -1205,6 +1205,23 @@
       "bodyFormat": "html",
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798050578/autismo-familiar/site-documents/pdf-1798050577404-qinoterapia_y_tismo_amiliar-pd.pdf",
       "date": "2026-12-23"
+    },
+    {
+      "id": "infographics-1798130513408",
+      "title": "El autismo y la piscina",
+      "name": "El autismo y la piscina",
+      "category": "",
+      "summary": "Como interactuar en la piscina",
+      "description": "Como interactuar en la piscina",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798130496/autismo-familiar/site-documents/pdf-1798130495074-tismo_amiliar_a_piscina_y_el_atismo-pd.pdf",
+      "date": "2026-12-24"
     }
   ]
 }
