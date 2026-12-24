@@ -345,6 +345,25 @@
       "date": "",
       "activityCategory": "outdoor",
       "activitySubcategory": ""
+    },
+    {
+      "id": "activities-1798111326743",
+      "title": "Caja sensorial",
+      "name": "Caja sensorial",
+      "category": "",
+      "summary": "Manipular  materiales de formas y texturas diferentes",
+      "description": "Manipular  materiales de formas y texturas diferentes",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798111314/autismo-familiar/site-documents/pdf-1798111313496-tismo_amiliar_aja_sensorial-pd.pdf",
+      "date": "",
+      "activityCategory": "indoor",
+      "activitySubcategory": "didactic"
     }
   ],
   "faqs": [
