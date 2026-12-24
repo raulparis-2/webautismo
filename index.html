@@ -1838,8 +1838,10 @@ window.afRenderContentBody=function(item,fallback){
       modal.querySelector('[data-body]').innerHTML=rendered||fallback;
       const downloadSource=item.pdfUrl||item.image||item.url||'';
       const downloadUrl=downloadSource?( /^https?:\/\//i.test(downloadSource)?downloadSource:('/'+downloadSource.replace(/^\/+/,'')) ):'';
+      const isPdf=!!(item.pdfUrl&&/\.pdf(?:[?#]|$)/i.test(item.pdfUrl));
+      const expandedPdfUrl=isPdf?downloadUrl+'#toolbar=1&navpanes=1&view=FitH':'';
       const audioSource=[item.title||item.name,item.summary,item.description,item.body].filter(Boolean).join('. ').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
-      modal.querySelector('[data-link]').innerHTML=(downloadUrl?'<a class="af-info-action" href="'+esc(downloadUrl)+'" download target="_blank" rel="noopener noreferrer">↓ Descargar contenido</a>':'<span class="af-info-unavailable">Archivo descargable no disponible</span>')+(item.url?'<a class="af-info-action" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>':'')+'<button type="button" class="af-info-action" data-af-speak>▶ Reproducir</button><button type="button" class="af-info-action" data-af-pause disabled>Ⅱ Pausar</button><button type="button" class="af-info-action" data-af-stop>■ Detener</button><label class="af-info-voice-label">Voz <select data-af-voice><option value="">Automática</option></select></label><span class="af-info-audio-status" data-af-audio-status role="status">Listo para reproducir</span><div class="af-info-progress"><span data-af-progress></span></div>';
+      modal.querySelector('[data-link]').innerHTML=(downloadUrl?'<a class="af-info-action" href="'+esc(downloadUrl)+'" download target="_blank" rel="noopener noreferrer">↓ Descargar contenido</a>':'<span class="af-info-unavailable">Archivo descargable no disponible</span>')+(isPdf?'<a class="af-info-action" href="'+esc(expandedPdfUrl)+'" target="_blank" rel="noopener noreferrer">⛶ Abrir PDF ampliado</a>':'')+(item.url?'<a class="af-info-action" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>':'')+'<button type="button" class="af-info-action" data-af-speak>▶ Reproducir</button><button type="button" class="af-info-action" data-af-pause disabled>Ⅱ Pausar</button><button type="button" class="af-info-action" data-af-stop>■ Detener</button><label class="af-info-voice-label">Voz <select data-af-voice><option value="">Automática</option></select></label><span class="af-info-audio-status" data-af-audio-status role="status">Listo para reproducir</span><div class="af-info-progress"><span data-af-progress></span></div>';
       const speakButton=modal.querySelector('[data-af-speak]'),pauseButton=modal.querySelector('[data-af-pause]'),stopButton=modal.querySelector('[data-af-stop]');
       const audioStatus=modal.querySelector('[data-af-audio-status]'),progress=modal.querySelector('[data-af-progress]'),voiceSelect=modal.querySelector('[data-af-voice]');
       const synth=window.speechSynthesis;
@@ -2561,7 +2563,7 @@ window.afRenderContentBody=function(item,fallback){
 </script>
 
 <style id="af-pdf-content-only">
-.af-pdf-loading,.af-pdf-action-wrap,.af-pdf-download-button{display:none!important}
+.af-pdf-loading{display:none!important}.af-pdf-action-wrap{display:block!important}.af-pdf-download-button{display:inline-flex!important}
 .af-inline-pdf{display:block;width:100%;height:78vh;min-height:520px;border:0;background:#fff}
 .af-pdf-pages{width:100%;overflow:hidden}
 .af-pdf-pages canvas{box-shadow:none!important;border-radius:0!important;margin:0 auto 12px!important}
