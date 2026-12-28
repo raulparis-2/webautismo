@@ -299,7 +299,7 @@
       "bodyFormat": "html",
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1797876798/autismo-familiar/site-documents/pdf-1797876798639-agotamiento_atista_atismo_amiliar-pd.pdf",
       "date": "2026-12-01",
-      "weekly": true
+      "weekly": false
     },
     {
       "id": "articles-1797955059076",
@@ -408,6 +408,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798394712/autismo-familiar/site-documents/pdf-1798394708310-pd.pdf",
       "date": "2026-12-27",
       "weekly": false
+    },
+    {
+      "id": "articles-1798478040162",
+      "title": "La comunicación con pictogramas",
+      "name": "La comunicación con pictogramas",
+      "category": "",
+      "summary": "Es la comunicación mediante imágenes.",
+      "description": "Es la comunicación mediante imágenes.",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798478032/autismo-familiar/site-documents/pdf-1798478023020-rticlo_comnicacion_con_pictogramas-pd.pdf",
+      "date": "2026-12-28",
+      "weekly": true
     }
   ],
   "guides": [
