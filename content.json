@@ -426,6 +426,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798478032/autismo-familiar/site-documents/pdf-1798478023020-rticlo_comnicacion_con_pictogramas-pd.pdf",
       "date": "2026-12-28",
       "weekly": true
+    },
+    {
+      "id": "articles-1798563861431",
+      "title": "Intereses intensos en el autismo",
+      "name": "Intereses intensos en el autismo",
+      "category": "",
+      "summary": "Son aquellos que pueden obsesionar a una persona con autismo",
+      "description": "Son aquellos que pueden obsesionar a una persona con autismo",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798563857/autismo-familiar/site-documents/pdf-1798563854087-rticlo_ntereses_intensos_tismo_amiliar-pd.pdf",
+      "date": "2026-12-29",
+      "weekly": false
     }
   ],
   "guides": [
