@@ -480,6 +480,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798737012/autismo-familiar/site-documents/pdf-1798737012618-rticlo_tismo_itos_y_alsas_creencias-pd.pdf",
       "date": "2026-12-31",
       "weekly": false
+    },
+    {
+      "id": "articles-1798824309898",
+      "title": "Selectividad alimentaria en el autismo",
+      "name": "Selectividad alimentaria en el autismo",
+      "category": "",
+      "summary": "Por que come lo que come.",
+      "description": "Por que come lo que come.",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798824303/autismo-familiar/site-documents/pdf-1798824302219-rticlo_selectividad_alimentaria_tismo_amiliar.pdf",
+      "date": "2027-01-01",
+      "weekly": false
     }
   ],
   "guides": [
