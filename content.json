@@ -498,6 +498,24 @@
       "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798824303/autismo-familiar/site-documents/pdf-1798824302219-rticlo_selectividad_alimentaria_tismo_amiliar.pdf",
       "date": "2027-01-01",
       "weekly": false
+    },
+    {
+      "id": "articles-1798915564578",
+      "title": "Higiene bucodental",
+      "name": "Higiene bucodental",
+      "category": "",
+      "summary": "Salud bucodental",
+      "description": "Salud bucodental",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798915561/autismo-familiar/site-documents/pdf-1798915559963-rticlo_higiene_bcodental_tismo_amiliar-pd.pdf",
+      "date": "2027-01-02",
+      "weekly": false
     }
   ],
   "guides": [
