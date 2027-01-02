@@ -1649,6 +1649,23 @@
       "bodyFormat": "html",
       "pdfUrl": "",
       "date": "2027-01-02"
+    },
+    {
+      "id": "infographics-1798915143874",
+      "title": "Higiene bucodental Autismo Familiar.pdf",
+      "name": "Higiene bucodental Autismo Familiar.pdf",
+      "category": "",
+      "summary": "",
+      "description": "",
+      "url": "",
+      "image": "",
+      "video": "",
+      "videoFile": "",
+      "videoLink": "",
+      "body": "<p>Consulta el archivo completo al abrir este contenido.</p>",
+      "bodyFormat": "html",
+      "pdfUrl": "https://res.cloudinary.com/txrgrc9o/image/upload/v1798915139/autismo-familiar/site-documents/pdf-1798915137516-igiene_bcodental_tismo_amiliar-pd.pdf",
+      "date": "2027-01-02"
     }
   ]
 }
